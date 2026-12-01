@@ -1,0 +1,1294 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b0d12" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Sunfire — Hesap Doğrulama / Account Verification</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CradialGradient id='g' cx='50%25' cy='45%25' r='55%25'%3E%3Cstop offset='0%25' stop-color='%23ffe082'/%3E%3Cstop offset='55%25' stop-color='%23f59e0b'/%3E%3Cstop offset='100%25' stop-color='%23b45309'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='%230b0d12'/%3E%3Cpath d='M32 9c4 9 13 13 13 24a13 13 0 1 1-26 0c0-5 2-9 5-13 0 4 2 6 4 7-1-7 2-13 4-18z' fill='url(%23g)'/%3E%3Ccircle cx='32' cy='38' r='5' fill='%23fff6d6'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg-obsidian: #090b10;
+      --bg-surface: #121620;
+      --bg-surface-2: #181d2a;
+      --bg-input: #0c0f16;
+      --gold-bright: #ffd97d;
+      --gold-primary: #f5b041;
+      --gold-deep: #c97a16;
+      --gold-border: rgba(245, 176, 65, 0.28);
+      --gold-border-strong: rgba(245, 176, 65, 0.52);
+      --emerald-bright: #6ee7b7;
+      --emerald-primary: #34d399;
+      --emerald-deep: #059669;
+      --crimson-bright: #fca5a5;
+      --crimson-primary: #ef4444;
+      --text-main: #f4efe4;
+      --text-muted: #b3aa99;
+      --text-subtle: #7f796d;
+      --shadow-card: 0 28px 80px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(255, 217, 125, 0.08) inset;
+      --radius-card: 16px;
+      --radius-md: 10px;
+      --font-display: 'Cinzel', 'Trajan Pro', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
+      --font-ui: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      background-color: var(--bg-obsidian);
+      color: var(--text-main);
+      font-family: var(--font-ui);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 24px 16px;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(ellipse 80% 55% at 50% -10%, rgba(217, 119, 6, 0.22), transparent 65%),
+        radial-gradient(ellipse 60% 45% at 50% 110%, rgba(180, 83, 9, 0.14), transparent 65%),
+        radial-gradient(circle at 18% 28%, rgba(245, 176, 65, 0.06), transparent 40%),
+        radial-gradient(circle at 82% 72%, rgba(245, 176, 65, 0.05), transparent 40%);
+    }
+
+    /* Subtle obsidian runic grid overlay */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(245, 176, 65, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(245, 176, 65, 0.025) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(circle at 50% 45%, rgba(0, 0, 0, 0.85), transparent 78%);
+      -webkit-mask-image: radial-gradient(circle at 50% 45%, rgba(0, 0, 0, 0.85), transparent 78%);
+      z-index: 0;
+    }
+
+    /* Floating ambient embers */
+    .embers {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .ember {
+      position: absolute;
+      bottom: -16px;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #ffe49e 0%, #f59e0b 55%, transparent 100%);
+      opacity: 0;
+      animation: emberRise var(--dur, 11s) linear infinite;
+      animation-delay: var(--delay, 0s);
+      left: var(--left, 50%);
+      box-shadow: 0 0 10px rgba(245, 176, 65, 0.8);
+    }
+
+    @keyframes emberRise {
+      0% { transform: translateY(0) translateX(0) scale(0.7); opacity: 0; }
+      15% { opacity: 0.7; }
+      75% { opacity: 0.35; }
+      100% { transform: translateY(-95vh) translateX(var(--drift, 24px)) scale(0.2); opacity: 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ember, .badge-ring, .check-stroke { animation: none !important; }
+    }
+
+    .page-shell {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 540px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Top Brand & Language Bar */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 4px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      user-select: none;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(145deg, #271b0c, #12151e);
+      border: 1px solid var(--gold-border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 18px rgba(245, 176, 65, 0.22);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .brand-title {
+      font-family: var(--font-display);
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: 3.5px;
+      background: linear-gradient(180deg, #fff2c6 0%, #f5b041 55%, #c97a16 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .brand-sub {
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--text-subtle);
+      margin-top: 2px;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(18, 22, 32, 0.9);
+      border: 1px solid var(--gold-border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .lang-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--font-ui);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .lang-btn:hover {
+      color: var(--text-main);
+    }
+
+    .lang-btn.active {
+      background: linear-gradient(135deg, #d9822b, #f5b041);
+      color: #140f08;
+      box-shadow: 0 2px 10px rgba(245, 176, 65, 0.35);
+    }
+
+    /* Main Obsidian Card */
+    .card {
+      position: relative;
+      background: linear-gradient(180deg, #161b27 0%, #10141d 100%);
+      border: 1px solid var(--gold-border);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+
+    /* Molten top accent bar */
+    .card::before {
+      content: "";
+      display: block;
+      height: 3px;
+      width: 100%;
+      background: linear-gradient(90deg, transparent 0%, #c97a16 20%, #ffd97d 50%, #c97a16 80%, transparent 100%);
+    }
+
+    .card-inner {
+      padding: 36px 32px 32px;
+      position: relative;
+    }
+
+    /* Decorative corner accents */
+    .corner {
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      border-color: rgba(245, 176, 65, 0.45);
+      border-style: solid;
+      pointer-events: none;
+    }
+    .corner-tl { top: 14px; left: 14px; border-width: 1.5px 0 0 1.5px; }
+    .corner-tr { top: 14px; right: 14px; border-width: 1.5px 1.5px 0 0; }
+    .corner-bl { bottom: 14px; left: 14px; border-width: 0 0 1.5px 1.5px; }
+    .corner-br { bottom: 14px; right: 14px; border-width: 0 1.5px 1.5px 0; }
+
+    /* Views */
+    .view {
+      display: none;
+      animation: fadeUp 0.32s ease;
+    }
+    .view.active {
+      display: block;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Status Emblem Badge */
+    .badge-wrap {
+      position: relative;
+      width: 88px;
+      height: 88px;
+      margin: 0 auto 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .badge-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      animation: pulseGlow 3s ease-in-out infinite;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { transform: scale(1); opacity: 0.7; }
+      50% { transform: scale(1.07); opacity: 1; }
+    }
+
+    .badge-confirmed .badge-ring {
+      background: radial-gradient(circle, rgba(52, 211, 153, 0.25) 0%, rgba(245, 176, 65, 0.14) 52%, transparent 74%);
+      border: 1.5px solid rgba(110, 231, 183, 0.45);
+      box-shadow: 0 0 28px rgba(52, 211, 153, 0.26), 0 0 42px rgba(245, 176, 65, 0.18);
+    }
+
+    .badge-recovery .badge-ring {
+      background: radial-gradient(circle, rgba(245, 176, 65, 0.28) 0%, rgba(217, 119, 6, 0.14) 55%, transparent 74%);
+      border: 1.5px solid rgba(255, 217, 125, 0.48);
+      box-shadow: 0 0 30px rgba(245, 176, 65, 0.28);
+    }
+
+    .badge-error .badge-ring {
+      background: radial-gradient(circle, rgba(239, 68, 68, 0.24) 0%, rgba(245, 158, 11, 0.12) 55%, transparent 74%);
+      border: 1.5px solid rgba(252, 165, 165, 0.45);
+      box-shadow: 0 0 28px rgba(239, 68, 68, 0.22);
+    }
+
+    .badge-core {
+      position: relative;
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(145deg, #1b2232, #0d1119);
+      border: 2px solid var(--gold-primary);
+    }
+
+    .badge-confirmed .badge-core {
+      border-color: #5eead4;
+      background: linear-gradient(145deg, #142c28, #1a2117);
+      box-shadow: inset 0 0 18px rgba(52, 211, 153, 0.28);
+    }
+
+    .badge-recovery .badge-core {
+      border-color: var(--gold-bright);
+      background: linear-gradient(145deg, #2a1e0e, #141822);
+      box-shadow: inset 0 0 18px rgba(245, 176, 65, 0.26);
+    }
+
+    .badge-error .badge-core {
+      border-color: #f87171;
+      background: linear-gradient(145deg, #2b1417, #141721);
+      box-shadow: inset 0 0 18px rgba(239, 68, 68, 0.25);
+    }
+
+    .check-stroke {
+      stroke-dasharray: 48;
+      stroke-dashoffset: 48;
+      animation: drawCheck 0.55s ease forwards 0.12s;
+    }
+
+    @keyframes drawCheck {
+      to { stroke-dashoffset: 0; }
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      margin: 0 auto 12px;
+    }
+
+    .status-pill.confirmed {
+      background: rgba(52, 211, 153, 0.12);
+      color: var(--emerald-bright);
+      border: 1px solid rgba(52, 211, 153, 0.34);
+    }
+
+    .status-pill.recovery {
+      background: rgba(245, 176, 65, 0.12);
+      color: var(--gold-bright);
+      border: 1px solid rgba(245, 176, 65, 0.36);
+    }
+
+    .status-pill.error {
+      background: rgba(239, 68, 68, 0.12);
+      color: var(--crimson-bright);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+    }
+
+    .center-header {
+      text-align: center;
+    }
+
+    h1 {
+      font-family: var(--font-display);
+      font-size: 26px;
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: 0.6px;
+      margin-bottom: 12px;
+      color: #fff5dc;
+    }
+
+    .lead {
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    .lead strong, .inline-btn-tag {
+      color: var(--gold-bright);
+      font-weight: 700;
+    }
+
+    .inline-btn-tag {
+      display: inline-block;
+      padding: 2px 8px;
+      margin: 0 2px;
+      font-size: 13px;
+      letter-spacing: 0.5px;
+      background: rgba(245, 176, 65, 0.14);
+      border: 1px solid rgba(245, 176, 65, 0.42);
+      border-radius: 6px;
+      vertical-align: baseline;
+    }
+
+    /* Divider */
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(245, 176, 65, 0.25), transparent);
+      margin: 22px 0;
+    }
+
+    /* Next Steps Panel */
+    .steps-box {
+      background: rgba(11, 14, 21, 0.72);
+      border: 1px solid rgba(245, 176, 65, 0.18);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      text-align: left;
+      margin-bottom: 22px;
+    }
+
+    .steps-title {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      color: var(--gold-primary);
+      margin-bottom: 12px;
+    }
+
+    .step-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .step-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--text-main);
+    }
+
+    .step-num {
+      flex-shrink: 0;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: rgba(245, 176, 65, 0.15);
+      border: 1px solid rgba(245, 176, 65, 0.45);
+      color: var(--gold-bright);
+      font-size: 12px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+
+    /* Form Controls */
+    .form {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      text-align: left;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .field label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.9px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 13px 44px 13px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(245, 176, 65, 0.25);
+      background: var(--bg-input);
+      color: var(--text-main);
+      font-family: var(--font-ui);
+      font-size: 15px;
+      outline: none;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .field input:focus {
+      border-color: var(--gold-primary);
+      box-shadow: 0 0 0 3px rgba(245, 176, 65, 0.16);
+    }
+
+    .field input::placeholder {
+      color: #595d6a;
+    }
+
+    .toggle-pw {
+      position: absolute;
+      right: 10px;
+      background: transparent;
+      border: none;
+      color: var(--text-subtle);
+      cursor: pointer;
+      padding: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 6px;
+      transition: color 0.15s ease;
+    }
+
+    .toggle-pw:hover {
+      color: var(--gold-bright);
+    }
+
+    .field-hint {
+      font-size: 12px;
+      color: var(--text-subtle);
+    }
+
+    /* Inline Form Alert */
+    .alert {
+      display: none;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      font-size: 13.5px;
+      line-height: 1.5;
+    }
+
+    .alert.visible {
+      display: block;
+    }
+
+    .alert-error {
+      background: rgba(239, 68, 68, 0.12);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #fecaca;
+    }
+
+    .alert-info {
+      background: rgba(245, 176, 65, 0.1);
+      border: 1px solid rgba(245, 176, 65, 0.32);
+      color: var(--gold-bright);
+      text-align: center;
+    }
+
+    /* Buttons */
+    .btn {
+      width: 100%;
+      padding: 13px 20px;
+      border-radius: var(--radius-md);
+      font-family: var(--font-ui);
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.12s ease, box-shadow 0.18s ease, filter 0.18s ease, opacity 0.18s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #c97a16 0%, #f5b041 52%, #ffd166 100%);
+      color: #161007;
+      box-shadow: 0 8px 24px rgba(245, 176, 65, 0.28);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      filter: brightness(1.06);
+      box-shadow: 0 10px 28px rgba(245, 176, 65, 0.4);
+    }
+
+    .btn-secondary {
+      background: rgba(245, 176, 65, 0.08);
+      color: var(--gold-bright);
+      border: 1px solid var(--gold-border-strong);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: rgba(245, 176, 65, 0.16);
+    }
+
+    .spinner {
+      width: 16px;
+      height: 16px;
+      border: 2px solid rgba(22, 16, 7, 0.25);
+      border-top-color: #161007;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      display: none;
+    }
+
+    .btn.loading .spinner {
+      display: inline-block;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Technical detail pill for errors */
+    .error-detail {
+      display: none;
+      margin-top: 14px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: rgba(9, 11, 16, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      color: var(--text-subtle);
+      word-break: break-word;
+      text-align: left;
+    }
+
+    .error-detail.visible {
+      display: block;
+    }
+
+    .close-hint {
+      margin-top: 12px;
+      font-size: 12.5px;
+      color: var(--text-subtle);
+      text-align: center;
+      min-height: 18px;
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 2px 8px;
+    }
+
+    .footer a {
+      color: var(--text-muted);
+      text-decoration: none;
+      border-bottom: 1px dotted rgba(245, 176, 65, 0.4);
+      transition: color 0.15s ease;
+    }
+
+    .footer a:hover {
+      color: var(--gold-bright);
+    }
+
+    @media (max-width: 480px) {
+      .card-inner {
+        padding: 28px 20px 24px;
+      }
+      h1 {
+        font-size: 22px;
+      }
+      .brand-title {
+        font-size: 16px;
+        letter-spacing: 2.5px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Subtle ambient embers -->
+  <div class="embers" aria-hidden="true">
+    <span class="ember" style="--left:10%;--dur:12s;--delay:0s;--drift:26px;"></span>
+    <span class="ember" style="--left:24%;--dur:15s;--delay:3s;--drift:-22px;"></span>
+    <span class="ember" style="--left:41%;--dur:10s;--delay:1.5s;--drift:18px;"></span>
+    <span class="ember" style="--left:58%;--dur:14s;--delay:5s;--drift:-28px;"></span>
+    <span class="ember" style="--left:74%;--dur:11s;--delay:2.2s;--drift:20px;"></span>
+    <span class="ember" style="--left:89%;--dur:13s;--delay:4.1s;--drift:-16px;"></span>
+  </div>
+
+  <div class="page-shell">
+    <!-- Header -->
+    <header class="top-bar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2.5c1.8 4.1 6.2 6.2 6.2 11.4a6.2 6.2 0 1 1-12.4 0c0-2.5 1-4.5 2.4-6.4 0 1.9 1 3 2 3.5-.5-3.4.9-6.3 1.8-8.5z" fill="url(#flameGrad)" />
+            <circle cx="12" cy="15.2" r="2.2" fill="#fff6d6" />
+            <defs>
+              <linearGradient id="flameGrad" x1="12" y1="2.5" x2="12" y2="20" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#ffe082" />
+                <stop offset="0.55" stop-color="#f59e0b" />
+                <stop offset="1" stop-color="#b45309" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">SUNFIRE</span>
+          <span class="brand-sub" data-i18n="brandSub">Hesap Portalı</span>
+        </div>
+      </div>
+
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" class="lang-btn active" id="langTr" data-lang="tr">TR</button>
+        <button type="button" class="lang-btn" id="langEn" data-lang="en">EN</button>
+      </div>
+    </header>
+
+    <!-- Card -->
+    <main class="card">
+      <div class="card-inner">
+        <span class="corner corner-tl" aria-hidden="true"></span>
+        <span class="corner corner-tr" aria-hidden="true"></span>
+        <span class="corner corner-bl" aria-hidden="true"></span>
+        <span class="corner corner-br" aria-hidden="true"></span>
+
+        <!-- VIEW 1: EMAIL CONFIRMED -->
+        <section id="viewConfirmed" class="view">
+          <div class="center-header">
+            <div class="badge-wrap badge-confirmed" aria-hidden="true">
+              <div class="badge-ring"></div>
+              <div class="badge-core">
+                <svg width="34" height="34" viewBox="0 0 36 36" fill="none">
+                  <path class="check-stroke" d="M9.5 18.8L15.4 24.7L27 12.2" stroke="url(#okGrad)" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
+                  <defs>
+                    <linearGradient id="okGrad" x1="9" y1="12" x2="27" y2="25" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#6ee7b7" />
+                      <stop offset="1" stop-color="#ffd97d" />
+                    </linearGradient>
+                  </defs>
+                </svg>
+              </div>
+            </div>
+
+            <div class="status-pill confirmed" data-i18n="confirmedPill">Doğrulama Tamamlandı</div>
+            <h1 data-i18n="confirmedTitle">E-posta Adresin Onaylandı!</h1>
+            <p class="lead" id="confirmedLead"></p>
+          </div>
+
+          <div class="steps-box">
+            <div class="steps-title" data-i18n="nextStepsTitle">Sonraki Adımlar</div>
+            <ol class="step-list">
+              <li class="step-item">
+                <span class="step-num">1</span>
+                <span data-i18n="confirmedStep1">Sunfire oyun penceresine geri dön.</span>
+              </li>
+              <li class="step-item">
+                <span class="step-num">2</span>
+                <span id="confirmedStep2"></span>
+              </li>
+              <li class="step-item">
+                <span class="step-num">3</span>
+                <span data-i18n="confirmedStep3">Bu tarayıcı sekmesini güvenle kapatabilirsin.</span>
+              </li>
+            </ol>
+          </div>
+
+          <button type="button" class="btn btn-secondary" id="btnCloseConfirmed" data-i18n="closeTabBtn">Sekmeyi Kapat</button>
+          <p class="close-hint" id="closeHintConfirmed" aria-live="polite"></p>
+        </section>
+
+        <!-- VIEW 2: PASSWORD RECOVERY -->
+        <section id="viewRecovery" class="view">
+          <div class="center-header">
+            <div class="badge-wrap badge-recovery" aria-hidden="true">
+              <div class="badge-ring"></div>
+              <div class="badge-core">
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#ffd97d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="4" y="11" width="16" height="10" rx="2" />
+                  <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+                  <circle cx="12" cy="16" r="1.2" fill="#ffd97d" />
+                </svg>
+              </div>
+            </div>
+
+            <div class="status-pill recovery" data-i18n="recoveryPill">Şifre Sıfırlama</div>
+            <h1 data-i18n="recoveryTitle">Yeni Şifre Belirle</h1>
+            <p class="lead" data-i18n="recoveryLead">Sunfire hesabın için güçlü bir yeni şifre oluştur. Güncelleme tamamlandıktan sonra oyundan yeni şifrenle giriş yapabilirsin.</p>
+          </div>
+
+          <form id="recoveryForm" class="form" novalidate>
+            <div id="recoveryAlert" class="alert alert-error" role="alert"></div>
+
+            <div class="field">
+              <label for="newPassword" data-i18n="newPasswordLabel">Yeni Şifre</label>
+              <div class="input-wrap">
+                <input type="password" id="newPassword" name="newPassword" autocomplete="new-password" minlength="6" required placeholder="••••••••" />
+                <button type="button" class="toggle-pw" data-target="newPassword" aria-label="Toggle password visibility">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z" />
+                    <circle cx="12" cy="12" r="3" />
+                  </svg>
+                </button>
+              </div>
+              <span class="field-hint" data-i18n="passwordHint">En az 6 karakter olmalıdır.</span>
+            </div>
+
+            <div class="field">
+              <label for="confirmPassword" data-i18n="confirmPasswordLabel">Yeni Şifre (Tekrar)</label>
+              <div class="input-wrap">
+                <input type="password" id="confirmPassword" name="confirmPassword" autocomplete="new-password" minlength="6" required placeholder="••••••••" />
+                <button type="button" class="toggle-pw" data-target="confirmPassword" aria-label="Toggle password visibility">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z" />
+                    <circle cx="12" cy="12" r="3" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary" id="btnSubmitPassword">
+              <span class="spinner" aria-hidden="true"></span>
+              <span class="btn-label" data-i18n="updatePasswordBtn">Şifreyi Güncelle</span>
+            </button>
+          </form>
+        </section>
+
+        <!-- VIEW 3: PASSWORD UPDATED SUCCESS -->
+        <section id="viewPasswordDone" class="view">
+          <div class="center-header">
+            <div class="badge-wrap badge-confirmed" aria-hidden="true">
+              <div class="badge-ring"></div>
+              <div class="badge-core">
+                <svg width="34" height="34" viewBox="0 0 36 36" fill="none">
+                  <path class="check-stroke" d="M9.5 18.8L15.4 24.7L27 12.2" stroke="url(#okGrad2)" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
+                  <defs>
+                    <linearGradient id="okGrad2" x1="9" y1="12" x2="27" y2="25" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#6ee7b7" />
+                      <stop offset="1" stop-color="#ffd97d" />
+                    </linearGradient>
+                  </defs>
+                </svg>
+              </div>
+            </div>
+
+            <div class="status-pill confirmed" data-i18n="pwDonePill">Şifre Güncellendi</div>
+            <h1 data-i18n="pwDoneTitle">Yeni Şifren Kaydedildi!</h1>
+            <p class="lead" data-i18n="pwDoneLead">Şifren başarıyla güncellendi. Şimdi Sunfire oyununa dönüp yeni şifrenle giriş yapabilirsin. Bu sekmeyi güvenle kapatabilirsin.</p>
+          </div>
+
+          <button type="button" class="btn btn-secondary" id="btnClosePwDone" data-i18n="closeTabBtn">Sekmeyi Kapat</button>
+          <p class="close-hint" id="closeHintPwDone" aria-live="polite"></p>
+        </section>
+
+        <!-- VIEW 4: ERROR / EXPIRED LINK -->
+        <section id="viewError" class="view">
+          <div class="center-header">
+            <div class="badge-wrap badge-error" aria-hidden="true">
+              <div class="badge-ring"></div>
+              <div class="badge-core">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#fca5a5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 9v4" />
+                  <path d="M12 17h.01" />
+                  <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                </svg>
+              </div>
+            </div>
+
+            <div class="status-pill error" data-i18n="errorPill">Bağlantı Hatası</div>
+            <h1 data-i18n="errorTitle">Bağlantı Geçersiz veya Süresi Dolmuş</h1>
+            <p class="lead" data-i18n="errorLead">Bağlantının süresi dolmuş veya daha önce kullanılmış olabilir. Oyundan giriş yapmayı dene ya da yeni onay maili gönder.</p>
+          </div>
+
+          <div class="steps-box">
+            <div class="steps-title" data-i18n="errorHelpTitle">Ne Yapabilirsin?</div>
+            <ol class="step-list">
+              <li class="step-item">
+                <span class="step-num">1</span>
+                <span data-i18n="errorStep1">Hesabın daha önce onaylanmış olabilir — Sunfire oyunundan doğrudan giriş yapmayı dene.</span>
+              </li>
+              <li class="step-item">
+                <span class="step-num">2</span>
+                <span data-i18n="errorStep2">Giriş yapamıyorsan oyundaki ekrandan yeni doğrulama veya şifre sıfırlama e-postası iste.</span>
+              </li>
+            </ol>
+            <div id="errorDetailBox" class="error-detail"></div>
+          </div>
+
+          <button type="button" class="btn btn-secondary" id="btnCloseError" data-i18n="closeTabBtn">Sekmeyi Kapat</button>
+          <p class="close-hint" id="closeHintError" aria-live="polite"></p>
+        </section>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <span>SUNFIRE ARPG</span>
+      <span aria-hidden="true">•</span>
+      <a href="https://github.com/berkdoluorman/Sunfire-Updates/releases/latest" target="_blank" rel="noopener noreferrer" data-i18n="footerReleases">Güncellemeler ve Sürümler</a>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      // Public client configuration (matches Assets/Resources/SunfireCloudConfig.json)
+      var SUPABASE_URL = "https://bixlocxntytknmtffmqq.supabase.co";
+      var SUPABASE_PUBLISHABLE_KEY = "sb_publishable_uEZr5ebMmfgL6k8pC8wExg_GW2TBPEL";
+
+      var I18N = {
+        tr: {
+          docTitle: "Sunfire — Hesap Doğrulama",
+          brandSub: "Hesap Portalı",
+          confirmedPill: "Doğrulama Tamamlandı",
+          confirmedTitle: "E-posta Adresin Onaylandı!",
+          confirmedLeadBefore: "Şimdi Sunfire oyununa dönüp ",
+          confirmedLeadBtn: "ONAYLADIM, GİRİŞ YAP",
+          confirmedLeadAfter: " butonuna basabilirsin. Bu sekmeyi güvenle kapatabilirsin.",
+          nextStepsTitle: "Sonraki Adımlar",
+          confirmedStep1: "Sunfire oyun penceresine geri dön.",
+          confirmedStep2Before: "Giriş ekranındaki ",
+          confirmedStep2After: " butonuna tıkla.",
+          confirmedStep3: "Bu tarayıcı sekmesini güvenle kapatabilirsin.",
+          recoveryPill: "Şifre Sıfırlama",
+          recoveryTitle: "Yeni Şifre Belirle",
+          recoveryLead: "Sunfire hesabın için güçlü bir yeni şifre oluştur. Güncelleme tamamlandıktan sonra oyundan yeni şifrenle giriş yapabilirsin.",
+          newPasswordLabel: "Yeni Şifre",
+          confirmPasswordLabel: "Yeni Şifre (Tekrar)",
+          passwordHint: "En az 6 karakter olmalıdır.",
+          updatePasswordBtn: "Şifreyi Güncelle",
+          updatingBtn: "Güncelleniyor...",
+          pwDonePill: "Şifre Güncellendi",
+          pwDoneTitle: "Yeni Şifren Kaydedildi!",
+          pwDoneLead: "Şifren başarıyla güncellendi. Şimdi Sunfire oyununa dönüp yeni şifrenle giriş yapabilirsin. Bu sekmeyi güvenle kapatabilirsin.",
+          errorPill: "Bağlantı Hatası",
+          errorTitle: "Bağlantı Geçersiz veya Süresi Dolmuş",
+          errorLead: "Bağlantının süresi dolmuş veya daha önce kullanılmış olabilir. Oyundan giriş yapmayı dene ya da yeni onay maili gönder.",
+          errorHelpTitle: "Ne Yapabilirsin?",
+          errorStep1: "Hesabın daha önce onaylanmış olabilir — Sunfire oyunundan doğrudan giriş yapmayı dene.",
+          errorStep2: "Giriş yapamıyorsan oyundaki ekrandan yeni doğrulama veya şifre sıfırlama e-postası iste.",
+          closeTabBtn: "Sekmeyi Kapat",
+          closeFallback: "Tarayıcı otomatik kapatmayı engelledi — bu sekmeyi üstten güvenle kapatabilirsin.",
+          footerReleases: "Güncellemeler ve Sürümler",
+          errShortPw: "Yeni şifre en az 6 karakter olmalıdır.",
+          errMismatch: "Girdiğin şifreler birbiriyle eşleşmiyor.",
+          errSamePw: "Yeni şifre mevcut şifrenle aynı olamaz. Farklı bir şifre seç.",
+          errExpiredToken: "Şifre sıfırlama bağlantısının süresi dolmuş. Oyundan yeni bir şifre sıfırlama maili iste.",
+          errNetwork: "Sunucuya bağlanılamadı. İnternet bağlantını kontrol edip tekrar dene.",
+          errGeneric: "Şifre güncellenirken bir hata oluştu. Lütfen tekrar dene."
+        },
+        en: {
+          docTitle: "Sunfire — Account Verification",
+          brandSub: "Account Portal",
+          confirmedPill: "Verification Complete",
+          confirmedTitle: "Email Confirmed!",
+          confirmedLeadBefore: "Now return to Sunfire and click the ",
+          confirmedLeadBtn: "ONAYLADIM, GİRİŞ YAP",
+          confirmedLeadAfter: " (Confirmed, Sign In) button. You can safely close this tab.",
+          nextStepsTitle: "Next Steps",
+          confirmedStep1: "Return to the Sunfire game window.",
+          confirmedStep2Before: "Click the ",
+          confirmedStep2After: " button on the login screen.",
+          confirmedStep3: "You may safely close this browser tab.",
+          recoveryPill: "Password Recovery",
+          recoveryTitle: "Set New Password",
+          recoveryLead: "Choose a strong new password for your Sunfire account. Once updated, return to the game and sign in with your new password.",
+          newPasswordLabel: "New Password",
+          confirmPasswordLabel: "Confirm New Password",
+          passwordHint: "Must be at least 6 characters long.",
+          updatePasswordBtn: "Update Password",
+          updatingBtn: "Updating...",
+          pwDonePill: "Password Updated",
+          pwDoneTitle: "Your New Password Is Saved!",
+          pwDoneLead: "Your password has been updated successfully. Return to Sunfire and sign in with your new password. You can safely close this tab.",
+          errorPill: "Link Error",
+          errorTitle: "Link Invalid or Expired",
+          errorLead: "This link may have expired or already been used. Try signing in from the game or request a new confirmation email.",
+          errorHelpTitle: "What You Can Do",
+          errorStep1: "Your account may already be confirmed — try signing in directly inside Sunfire.",
+          errorStep2: "If you still cannot sign in, request a new verification or password reset email from the game.",
+          closeTabBtn: "Close Tab",
+          closeFallback: "Your browser blocked auto-close — you can safely close this tab manually.",
+          footerReleases: "Updates & Releases",
+          errShortPw: "New password must be at least 6 characters long.",
+          errMismatch: "Passwords do not match.",
+          errSamePw: "Your new password must be different from your previous password.",
+          errExpiredToken: "This password reset link has expired. Please request a new reset email from the game.",
+          errNetwork: "Could not reach the server. Please check your connection and try again.",
+          errGeneric: "An error occurred while updating your password. Please try again."
+        }
+      };
+
+      var currentLang = "tr";
+      try {
+        var saved = localStorage.getItem("sunfire_portal_lang");
+        if (saved === "tr" || saved === "en") {
+          currentLang = saved;
+        }
+      } catch (e) {}
+
+      var recoveryAccessToken = "";
+      var activeErrorMessageKey = "";
+      var activeErrorCustomText = "";
+
+      function parseAuthParams() {
+        var hashRaw = (window.location.hash || "").replace(/^#/, "");
+        var searchRaw = (window.location.search || "").replace(/^\?/, "");
+        var hp = new URLSearchParams(hashRaw);
+        var sp = new URLSearchParams(searchRaw);
+
+        function pick(key) {
+          var v = hp.get(key);
+          if (v !== null && v !== "") return v;
+          v = sp.get(key);
+          return v !== null ? v : "";
+        }
+
+        return {
+          error: pick("error"),
+          errorCode: pick("error_code"),
+          errorDescription: pick("error_description"),
+          type: pick("type").toLowerCase(),
+          accessToken: pick("access_token"),
+          refreshToken: pick("refresh_token")
+        };
+      }
+
+      function showView(id) {
+        var views = document.querySelectorAll(".view");
+        for (var i = 0; i < views.length; i++) {
+          views[i].classList.toggle("active", views[i].id === id);
+        }
+      }
+
+      function buildRichLead(el, before, tagText, after) {
+        el.textContent = "";
+        el.appendChild(document.createTextNode(before));
+        var span = document.createElement("span");
+        span.className = "inline-btn-tag";
+        span.textContent = tagText;
+        el.appendChild(span);
+        el.appendChild(document.createTextNode(after));
+      }
+
+      function applyLanguage(lang) {
+        currentLang = lang === "en" ? "en" : "tr";
+        document.documentElement.lang = currentLang;
+        try {
+          localStorage.setItem("sunfire_portal_lang", currentLang);
+        } catch (e) {}
+
+        var dict = I18N[currentLang];
+        document.title = dict.docTitle;
+
+        document.getElementById("langTr").classList.toggle("active", currentLang === "tr");
+        document.getElementById("langEn").classList.toggle("active", currentLang === "en");
+
+        var nodes = document.querySelectorAll("[data-i18n]");
+        for (var i = 0; i < nodes.length; i++) {
+          var key = nodes[i].getAttribute("data-i18n");
+          if (dict[key] !== undefined) {
+            nodes[i].textContent = dict[key];
+          }
+        }
+
+        buildRichLead(
+          document.getElementById("confirmedLead"),
+          dict.confirmedLeadBefore,
+          dict.confirmedLeadBtn,
+          dict.confirmedLeadAfter
+        );
+        buildRichLead(
+          document.getElementById("confirmedStep2"),
+          dict.confirmedStep2Before,
+          dict.confirmedLeadBtn,
+          dict.confirmedStep2After
+        );
+
+        var submitBtn = document.getElementById("btnSubmitPassword");
+        if (submitBtn && submitBtn.classList.contains("loading")) {
+          submitBtn.querySelector(".btn-label").textContent = dict.updatingBtn;
+        }
+
+        var alertEl = document.getElementById("recoveryAlert");
+        if (alertEl && alertEl.classList.contains("visible")) {
+          if (activeErrorMessageKey && dict[activeErrorMessageKey]) {
+            alertEl.textContent = dict[activeErrorMessageKey];
+          } else if (activeErrorCustomText) {
+            alertEl.textContent = activeErrorCustomText;
+          }
+        }
+      }
+
+      function setRecoveryAlert(i18nKey, customFallback) {
+        var alertEl = document.getElementById("recoveryAlert");
+        activeErrorMessageKey = i18nKey || "";
+        activeErrorCustomText = customFallback || "";
+        var text = (i18nKey && I18N[currentLang][i18nKey]) ? I18N[currentLang][i18nKey] : (customFallback || "");
+        if (!text) {
+          alertEl.classList.remove("visible");
+          alertEl.textContent = "";
+          return;
+        }
+        alertEl.textContent = text;
+        alertEl.classList.add("visible");
+      }
+
+      function cleanUrlFragment() {
+        try {
+          if (window.history && window.history.replaceState) {
+            window.history.replaceState(null, document.title, window.location.pathname);
+          }
+        } catch (e) {}
+      }
+
+      function bindCloseButton(btnId, hintId) {
+        var btn = document.getElementById(btnId);
+        var hint = document.getElementById(hintId);
+        if (!btn) return;
+        btn.addEventListener("click", function () {
+          window.close();
+          setTimeout(function () {
+            if (!window.closed && hint) {
+              hint.textContent = I18N[currentLang].closeFallback;
+            }
+          }, 180);
+        });
+      }
+
+      // Bind language switcher
+      document.getElementById("langTr").addEventListener("click", function () { applyLanguage("tr"); });
+      document.getElementById("langEn").addEventListener("click", function () { applyLanguage("en"); });
+
+      // Bind password visibility toggles
+      var toggleBtns = document.querySelectorAll(".toggle-pw");
+      for (var t = 0; t < toggleBtns.length; t++) {
+        toggleBtns[t].addEventListener("click", function () {
+          var targetId = this.getAttribute("data-target");
+          var input = document.getElementById(targetId);
+          if (!input) return;
+          input.type = input.type === "password" ? "text" : "password";
+        });
+      }
+
+      bindCloseButton("btnCloseConfirmed", "closeHintConfirmed");
+      bindCloseButton("btnClosePwDone", "closeHintPwDone");
+      bindCloseButton("btnCloseError", "closeHintError");
+
+      // Route based on Supabase redirect params
+      var params = parseAuthParams();
+      applyLanguage(currentLang);
+
+      var hasError = Boolean(params.error || params.errorCode || params.errorDescription);
+
+      if (hasError) {
+        var detailParts = [];
+        if (params.errorCode) detailParts.push("code: " + params.errorCode);
+        else if (params.error) detailParts.push("error: " + params.error);
+        if (params.errorDescription) detailParts.push(params.errorDescription.replace(/\+/g, " "));
+
+        var detailBox = document.getElementById("errorDetailBox");
+        if (detailParts.length > 0) {
+          detailBox.textContent = detailParts.join(" — ");
+          detailBox.classList.add("visible");
+        }
+        showView("viewError");
+      } else if (params.type === "recovery") {
+        if (params.accessToken) {
+          recoveryAccessToken = params.accessToken;
+          showView("viewRecovery");
+        } else {
+          var detailBoxRec = document.getElementById("errorDetailBox");
+          detailBoxRec.textContent = "code: missing_recovery_token";
+          detailBoxRec.classList.add("visible");
+          showView("viewError");
+        }
+      } else {
+        // Default or #type=signup / #access_token=... (non-recovery)
+        showView("viewConfirmed");
+        if (window.location.hash || window.location.search) {
+          cleanUrlFragment();
+        }
+      }
+
+      // Handle password recovery submission
+      var recoveryForm = document.getElementById("recoveryForm");
+      recoveryForm.addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        setRecoveryAlert("", "");
+
+        var pwInput = document.getElementById("newPassword");
+        var confirmInput = document.getElementById("confirmPassword");
+        var pw = pwInput.value || "";
+        var pw2 = confirmInput.value || "";
+
+        if (pw.length < 6) {
+          setRecoveryAlert("errShortPw");
+          pwInput.focus();
+          return;
+        }
+        if (pw !== pw2) {
+          setRecoveryAlert("errMismatch");
+          confirmInput.focus();
+          return;
+        }
+        if (!recoveryAccessToken) {
+          setRecoveryAlert("errExpiredToken");
+          return;
+        }
+
+        var submitBtn = document.getElementById("btnSubmitPassword");
+        var labelSpan = submitBtn.querySelector(".btn-label");
+        submitBtn.disabled = true;
+        submitBtn.classList.add("loading");
+        labelSpan.textContent = I18N[currentLang].updatingBtn;
+
+        fetch(SUPABASE_URL + "/auth/v1/user", {
+          method: "PUT",
+          headers: {
+            "Content-Type": "application/json",
+            "apikey": SUPABASE_PUBLISHABLE_KEY,
+            "Authorization": "Bearer " + recoveryAccessToken
+          },
+          body: JSON.stringify({ password: pw })
+        })
+          .then(function (res) {
+            return res.json().catch(function () { return {}; }).then(function (body) {
+              return { ok: res.ok, status: res.status, body: body };
+            });
+          })
+          .then(function (result) {
+            if (result.ok) {
+              recoveryAccessToken = "";
+              pwInput.value = "";
+              confirmInput.value = "";
+              cleanUrlFragment();
+              showView("viewPasswordDone");
+              return;
+            }
+
+            var code = (result.body && (result.body.error_code || result.body.code)) || "";
+            var rawMsg = (result.body && (result.body.msg || result.body.message || result.body.error_description)) || "";
+            var lowerMsg = String(rawMsg).toLowerCase();
+
+            if (code === "same_password" || lowerMsg.indexOf("different from the old password") !== -1) {
+              setRecoveryAlert("errSamePw");
+            } else if (result.status === 401 || result.status === 403 || code === "bad_jwt" || lowerMsg.indexOf("expired") !== -1 || lowerMsg.indexOf("invalid jwt") !== -1) {
+              setRecoveryAlert("errExpiredToken");
+            } else if (rawMsg) {
+              setRecoveryAlert("", rawMsg);
+            } else {
+              setRecoveryAlert("errGeneric");
+            }
+          })
+          .catch(function () {
+            setRecoveryAlert("errNetwork");
+          })
+          .finally(function () {
+            submitBtn.disabled = false;
+            submitBtn.classList.remove("loading");
+            labelSpan.textContent = I18N[currentLang].updatePasswordBtn;
+          });
+      });
+    })();
+  </script>
+</body>
+</html>
