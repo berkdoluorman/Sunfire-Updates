@@ -4,8 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0b0d12" />
-  <meta name="robots" content="noindex, nofollow" />
-  <title>Sunfire — Hesap Doğrulama / Account Verification</title>
+  <meta name="description" content="Sunfire ARPG — Windows ve macOS (MacBook) için tek akıllı indirme portalı. Otomatik güncelleyen Sunfire Launcher ile tek tıkla kur ve oyna." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Sunfire ARPG — İndir (Windows &amp; macOS)" />
+  <meta property="og:description" content="Windows veya MacBook cihazını otomatik tanıyan tek indirme linki. Otomatik güncelleyen Sunfire Launcher ile en güncel sürümü tek tıkla kur." />
+  <meta property="og:url" content="https://berkdoluorman.github.io/Sunfire-Updates/" />
+  <title>Sunfire ARPG — İndir (Windows &amp; macOS)</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CradialGradient id='g' cx='50%25' cy='45%25' r='55%25'%3E%3Cstop offset='0%25' stop-color='%23ffe082'/%3E%3Cstop offset='55%25' stop-color='%23f59e0b'/%3E%3Cstop offset='100%25' stop-color='%23b45309'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='%230b0d12'/%3E%3Cpath d='M32 9c4 9 13 13 13 24a13 13 0 1 1-26 0c0-5 2-9 5-13 0 4 2 6 4 7-1-7 2-13 4-18z' fill='url(%23g)'/%3E%3Ccircle cx='32' cy='38' r='5' fill='%23fff6d6'/%3E%3C/svg%3E" />
   <style>
     :root {
@@ -55,7 +59,7 @@
       align-items: center;
       justify-content: center;
       min-height: 100vh;
-      padding: 24px 16px;
+      padding: 28px 16px 36px;
       overflow-x: hidden;
       background-image:
         radial-gradient(ellipse 80% 55% at 50% -10%, rgba(217, 119, 6, 0.22), transparent 65%),
@@ -110,7 +114,7 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .ember, .badge-ring, .check-stroke { animation: none !important; }
+      .ember, .badge-ring, .check-stroke, .cta-glow::after { animation: none !important; }
     }
 
     .page-shell {
@@ -121,6 +125,11 @@
       display: flex;
       flex-direction: column;
       gap: 16px;
+      transition: max-width 0.25s ease;
+    }
+
+    .page-shell.mode-download {
+      max-width: 780px;
     }
 
     /* Top Brand & Language Bar */
@@ -129,6 +138,7 @@
       align-items: center;
       justify-content: space-between;
       padding: 0 4px;
+      gap: 12px;
     }
 
     .brand {
@@ -136,18 +146,20 @@
       align-items: center;
       gap: 10px;
       user-select: none;
+      text-decoration: none;
     }
 
     .brand-icon {
-      width: 34px;
-      height: 34px;
-      border-radius: 9px;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
       background: linear-gradient(145deg, #271b0c, #12151e);
       border: 1px solid var(--gold-border-strong);
       display: flex;
       align-items: center;
       justify-content: center;
       box-shadow: 0 0 18px rgba(245, 176, 65, 0.22);
+      flex-shrink: 0;
     }
 
     .brand-text {
@@ -183,6 +195,7 @@
       border-radius: 999px;
       padding: 3px;
       gap: 2px;
+      flex-shrink: 0;
     }
 
     .lang-btn {
@@ -291,7 +304,8 @@
       box-shadow: 0 0 28px rgba(52, 211, 153, 0.26), 0 0 42px rgba(245, 176, 65, 0.18);
     }
 
-    .badge-recovery .badge-ring {
+    .badge-recovery .badge-ring,
+    .badge-ember .badge-ring {
       background: radial-gradient(circle, rgba(245, 176, 65, 0.28) 0%, rgba(217, 119, 6, 0.14) 55%, transparent 74%);
       border: 1.5px solid rgba(255, 217, 125, 0.48);
       box-shadow: 0 0 30px rgba(245, 176, 65, 0.28);
@@ -321,7 +335,8 @@
       box-shadow: inset 0 0 18px rgba(52, 211, 153, 0.28);
     }
 
-    .badge-recovery .badge-core {
+    .badge-recovery .badge-core,
+    .badge-ember .badge-core {
       border-color: var(--gold-bright);
       background: linear-gradient(145deg, #2a1e0e, #141822);
       box-shadow: inset 0 0 18px rgba(245, 176, 65, 0.26);
@@ -582,7 +597,8 @@
       text-transform: uppercase;
       cursor: pointer;
       border: none;
-      transition: transform 0.12s ease, box-shadow 0.18s ease, filter 0.18s ease, opacity 0.18s ease;
+      text-decoration: none;
+      transition: transform 0.12s ease, box-shadow 0.18s ease, filter 0.18s ease, opacity 0.18s ease, background 0.18s ease;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -664,6 +680,600 @@
       min-height: 18px;
     }
 
+    /* ============================================================
+       SMART DOWNLOAD PORTAL STYLES
+       ============================================================ */
+    .dl-hero {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .dl-hero h1 {
+      font-size: 31px;
+      letter-spacing: 0.8px;
+      margin-bottom: 10px;
+      background: linear-gradient(180deg, #fff7e0 0%, #ffd97d 68%, #e49b2d 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .dl-hero .lead {
+      max-width: 580px;
+      margin: 0 auto 20px;
+      font-size: 15px;
+    }
+
+    .meta-pills {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .meta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+    }
+
+    .meta-pill.os-pill {
+      background: rgba(52, 211, 153, 0.11);
+      color: var(--emerald-bright);
+      border: 1px solid rgba(52, 211, 153, 0.34);
+    }
+
+    .meta-pill.ver-pill {
+      background: rgba(245, 176, 65, 0.13);
+      color: var(--gold-bright);
+      border: 1px solid rgba(245, 176, 65, 0.38);
+    }
+
+    .meta-pill.date-pill {
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-muted);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      font-weight: 600;
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald-primary);
+      box-shadow: 0 0 8px rgba(52, 211, 153, 0.85);
+      display: inline-block;
+    }
+
+    /* Primary Glowing Download Button */
+    .cta-zone {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      margin: 0 auto 22px;
+      max-width: 560px;
+    }
+
+    .cta-grid-dual {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .btn-download-hero {
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      padding: 16px 22px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #c77412 0%, #f5b041 48%, #ffd773 100%);
+      color: #161006;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      border: 1px solid rgba(255, 232, 168, 0.65);
+      box-shadow:
+        0 12px 34px rgba(245, 176, 65, 0.32),
+        0 0 0 1px rgba(255, 217, 125, 0.25) inset;
+      transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .btn-download-hero::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 65%;
+      height: 100%;
+      background: linear-gradient(110deg, transparent 0%, rgba(255, 255, 255, 0.35) 50%, transparent 100%);
+      animation: sheenSweep 4.5s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes sheenSweep {
+      0%, 62% { left: -120%; }
+      100% { left: 160%; }
+    }
+
+    .btn-download-hero:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
+      box-shadow:
+        0 16px 40px rgba(245, 176, 65, 0.46),
+        0 0 28px rgba(255, 217, 125, 0.24);
+    }
+
+    .btn-download-hero:active {
+      transform: translateY(0);
+    }
+
+    .btn-download-hero .cta-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: rgba(20, 14, 6, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .btn-download-hero .cta-text {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      line-height: 1.25;
+    }
+
+    .btn-download-hero .cta-title {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      color: #161006;
+    }
+
+    .btn-download-hero .cta-sub {
+      font-size: 12px;
+      font-weight: 600;
+      color: rgba(22, 16, 6, 0.78);
+      margin-top: 2px;
+    }
+
+    .btn-download-alt {
+      width: 100%;
+      padding: 15px 18px;
+      border-radius: 13px;
+      background: linear-gradient(180deg, rgba(245, 176, 65, 0.13), rgba(245, 176, 65, 0.06));
+      color: var(--gold-bright);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      border: 1px solid var(--gold-border-strong);
+      transition: transform 0.15s ease, background 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .btn-download-alt:hover {
+      transform: translateY(-2px);
+      background: rgba(245, 176, 65, 0.18);
+      box-shadow: 0 8px 24px rgba(245, 176, 65, 0.16);
+    }
+
+    .btn-download-alt .cta-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: rgba(245, 176, 65, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .btn-download-alt .cta-text {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      line-height: 1.25;
+    }
+
+    .btn-download-alt .cta-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: #fff2cc;
+    }
+
+    .btn-download-alt .cta-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Secondary Platform Links Row */
+    .alt-links-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px 18px;
+      margin-top: 2px;
+      font-size: 13px;
+    }
+
+    .alt-platform-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--gold-bright);
+      text-decoration: none;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(245, 176, 65, 0.08);
+      border: 1px solid rgba(245, 176, 65, 0.28);
+      font-weight: 600;
+      transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+    }
+
+    .alt-platform-link:hover {
+      background: rgba(245, 176, 65, 0.17);
+      border-color: rgba(245, 176, 65, 0.52);
+      color: #fff5d6;
+    }
+
+    .alt-quiet-link {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 12.5px;
+      border-bottom: 1px dotted rgba(245, 176, 65, 0.35);
+      transition: color 0.15s ease;
+    }
+
+    .alt-quiet-link:hover {
+      color: var(--gold-bright);
+    }
+
+    .copy-link-btn {
+      appearance: none;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(245, 176, 65, 0.28);
+      color: var(--text-main);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-family: var(--font-ui);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .copy-link-btn:hover {
+      background: rgba(245, 176, 65, 0.12);
+      border-color: rgba(245, 176, 65, 0.5);
+    }
+
+    /* Install Guide Box & Collapsible Other-OS Guide */
+    .guide-box {
+      background: rgba(11, 14, 21, 0.78);
+      border: 1px solid rgba(245, 176, 65, 0.22);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
+      text-align: left;
+    }
+
+    .guide-box.guide-mac-highlight {
+      border-color: rgba(245, 176, 65, 0.44);
+      background: linear-gradient(180deg, rgba(35, 25, 12, 0.42), rgba(11, 14, 21, 0.84));
+      box-shadow: 0 0 28px rgba(245, 176, 65, 0.08) inset;
+    }
+
+    .guide-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .guide-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1.3px;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+    }
+
+    .guide-tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: rgba(245, 176, 65, 0.12);
+      color: var(--gold-primary);
+      border: 1px solid rgba(245, 176, 65, 0.3);
+    }
+
+    .inline-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12.5px;
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: rgba(245, 176, 65, 0.11);
+      border: 1px solid rgba(245, 176, 65, 0.25);
+      color: #ffe3a3;
+      word-break: break-word;
+    }
+
+    .guide-note {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(245, 176, 65, 0.12);
+      font-size: 12.5px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .guide-details {
+      background: rgba(11, 14, 21, 0.56);
+      border: 1px solid rgba(245, 176, 65, 0.16);
+      border-radius: 10px;
+      margin-bottom: 18px;
+      overflow: hidden;
+    }
+
+    .guide-details summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 12px 16px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      user-select: none;
+      transition: color 0.15s ease, background 0.15s ease;
+    }
+
+    .guide-details summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .guide-details summary:hover {
+      color: var(--gold-bright);
+      background: rgba(245, 176, 65, 0.05);
+    }
+
+    .guide-details .chev {
+      transition: transform 0.2s ease;
+      font-size: 11px;
+      color: var(--gold-primary);
+    }
+
+    .guide-details[open] .chev {
+      transform: rotate(180deg);
+    }
+
+    .guide-details-body {
+      padding: 0 16px 16px;
+    }
+
+    /* 3-Column Feature Strip */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .feature-card {
+      background: rgba(11, 14, 21, 0.62);
+      border: 1px solid rgba(245, 176, 65, 0.16);
+      border-radius: 10px;
+      padding: 13px 14px;
+      text-align: left;
+    }
+
+    .feature-head {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--gold-bright);
+      margin-bottom: 5px;
+    }
+
+    .feature-desc {
+      font-size: 12px;
+      line-height: 1.48;
+      color: var(--text-muted);
+    }
+
+    /* Live Patch Notes Box */
+    .notes-box {
+      background: rgba(10, 13, 20, 0.82);
+      border: 1px solid rgba(245, 176, 65, 0.22);
+      border-radius: 12px;
+      overflow: hidden;
+      text-align: left;
+    }
+
+    .notes-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 13px 18px;
+      background: rgba(245, 176, 65, 0.06);
+      border-bottom: 1px solid rgba(245, 176, 65, 0.16);
+    }
+
+    .notes-header-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-wrap: wrap;
+    }
+
+    .notes-heading {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+    }
+
+    .notes-version-tag {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(245, 176, 65, 0.18);
+      color: #fff1c7;
+      border: 1px solid rgba(245, 176, 65, 0.42);
+    }
+
+    .notes-gh-link {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--gold-primary);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    .notes-gh-link:hover {
+      color: #fff2cc;
+      text-decoration: underline;
+    }
+
+    .notes-body {
+      padding: 16px 18px 18px;
+      max-height: 360px;
+      overflow-y: auto;
+      font-size: 13.5px;
+      line-height: 1.62;
+      color: var(--text-muted);
+      scrollbar-width: thin;
+      scrollbar-color: rgba(245, 176, 65, 0.35) transparent;
+    }
+
+    .notes-body::-webkit-scrollbar {
+      width: 6px;
+    }
+    .notes-body::-webkit-scrollbar-thumb {
+      background: rgba(245, 176, 65, 0.32);
+      border-radius: 999px;
+    }
+
+    .notes-release-name {
+      font-family: var(--font-display);
+      font-size: 15.5px;
+      font-weight: 700;
+      color: #fff2d1;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(245, 176, 65, 0.12);
+    }
+
+    .notes-h2, .notes-h3 {
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+      margin: 14px 0 8px;
+    }
+
+    .notes-h2:first-child, .notes-h3:first-child {
+      margin-top: 2px;
+    }
+
+    .notes-ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-bottom: 8px;
+    }
+
+    .notes-ul li {
+      position: relative;
+      padding-left: 16px;
+      color: #d6cec0;
+    }
+
+    .notes-ul li::before {
+      content: "";
+      position: absolute;
+      left: 2px;
+      top: 9px;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--gold-primary);
+      box-shadow: 0 0 6px rgba(245, 176, 65, 0.7);
+    }
+
+    .notes-ul strong {
+      color: #fff5de;
+      font-weight: 700;
+    }
+
+    .notes-ul em {
+      color: #e2d4b7;
+      font-style: italic;
+    }
+
+    .notes-p {
+      margin-bottom: 8px;
+      color: #d6cec0;
+    }
+
+    .notes-loading {
+      color: var(--text-subtle);
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 0;
+    }
+
+    .notes-spinner {
+      width: 15px;
+      height: 15px;
+      border: 2px solid rgba(245, 176, 65, 0.2);
+      border-top-color: var(--gold-primary);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      flex-shrink: 0;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
     /* Footer */
     .footer {
       text-align: center;
@@ -688,16 +1298,37 @@
       color: var(--gold-bright);
     }
 
-    @media (max-width: 480px) {
-      .card-inner {
-        padding: 28px 20px 24px;
+    @media (max-width: 680px) {
+      .features-grid {
+        grid-template-columns: 1fr;
       }
-      h1 {
-        font-size: 22px;
+      .cta-grid-dual {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 480px) {
+      body {
+        padding: 18px 12px 28px;
+      }
+      .card-inner {
+        padding: 26px 18px 22px;
+      }
+      h1, .dl-hero h1 {
+        font-size: 23px;
       }
       .brand-title {
         font-size: 16px;
         letter-spacing: 2.5px;
+      }
+      .btn-download-hero {
+        padding: 14px 16px;
+      }
+      .btn-download-hero .cta-title {
+        font-size: 14.5px;
+      }
+      .notes-body {
+        max-height: 300px;
       }
     }
   </style>
@@ -713,10 +1344,10 @@
     <span class="ember" style="--left:89%;--dur:13s;--delay:4.1s;--drift:-16px;"></span>
   </div>
 
-  <div class="page-shell">
+  <div class="page-shell" id="pageShell">
     <!-- Header -->
     <header class="top-bar">
-      <div class="brand">
+      <a class="brand" href="./index.html?view=download" id="brandHomeLink">
         <div class="brand-icon" aria-hidden="true">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
             <path d="M12 2.5c1.8 4.1 6.2 6.2 6.2 11.4a6.2 6.2 0 1 1-12.4 0c0-2.5 1-4.5 2.4-6.4 0 1.9 1 3 2 3.5-.5-3.4.9-6.3 1.8-8.5z" fill="url(#flameGrad)" />
@@ -732,9 +1363,9 @@
         </div>
         <div class="brand-text">
           <span class="brand-title">SUNFIRE</span>
-          <span class="brand-sub" data-i18n="brandSub">Hesap Portalı</span>
+          <span class="brand-sub" id="brandSubText">İndirme Portalı</span>
         </div>
-      </div>
+      </a>
 
       <div class="lang-switch" role="group" aria-label="Language">
         <button type="button" class="lang-btn active" id="langTr" data-lang="tr">TR</button>
@@ -750,7 +1381,216 @@
         <span class="corner corner-bl" aria-hidden="true"></span>
         <span class="corner corner-br" aria-hidden="true"></span>
 
-        <!-- VIEW 1: EMAIL CONFIRMED -->
+        <!-- =======================================================
+             VIEW 0: SMART CROSS-PLATFORM DOWNLOAD PORTAL
+             ======================================================= -->
+        <section id="viewDownload" class="view">
+          <div class="dl-hero">
+            <div class="badge-wrap badge-ember" aria-hidden="true">
+              <div class="badge-ring"></div>
+              <div class="badge-core">
+                <svg width="34" height="34" viewBox="0 0 24 24" fill="none">
+                  <path d="M12 2.2c2 4.4 6.6 6.6 6.6 12.1a6.6 6.6 0 1 1-13.2 0c0-2.7 1.1-4.8 2.6-6.8 0 2 1.1 3.2 2.1 3.7-.5-3.6 1-6.7 1.9-9z" fill="url(#heroFlameGrad)" />
+                  <circle cx="12" cy="15.8" r="2.4" fill="#fff7dc" />
+                  <defs>
+                    <linearGradient id="heroFlameGrad" x1="12" y1="2.2" x2="12" y2="21" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#ffe799" />
+                      <stop offset="0.52" stop-color="#f59e0b" />
+                      <stop offset="1" stop-color="#b45309" />
+                    </linearGradient>
+                  </defs>
+                </svg>
+              </div>
+            </div>
+
+            <div class="meta-pills">
+              <span class="meta-pill os-pill" id="osDetectedPill">
+                <span class="live-dot" aria-hidden="true"></span>
+                <span id="osDetectedText">Platform algılanıyor...</span>
+              </span>
+              <span class="meta-pill ver-pill" id="liveVersionPill">v0.4.0</span>
+              <span class="meta-pill date-pill hidden" id="liveDatePill"></span>
+            </div>
+
+            <h1 data-i18n="dlHeroTitle">Sunfire ARPG'yi İndir</h1>
+            <p class="lead" data-i18n="dlHeroLead">Sunfire Launcher'ı tek sefer indir: oyunu otomatik kurar, SHA-256 ile doğrular ve gelecekteki tüm yamaları tek tıkla indirir.</p>
+          </div>
+
+          <!-- Dynamic CTA Area (Windows / macOS / Mobile-Dual) -->
+          <div class="cta-zone" id="ctaZone">
+            <!-- Single Primary CTA (Windows or macOS) -->
+            <a id="primaryDownloadBtn" class="btn-download-hero" href="https://github.com/berkdoluorman/Sunfire-Updates/releases/latest/download/Sunfire_Launcher_Paylas.zip">
+              <span class="cta-icon" id="primaryDownloadIcon" aria-hidden="true"></span>
+              <span class="cta-text">
+                <span class="cta-title" id="primaryDownloadTitle">Windows İçin İndir (Sunfire Launcher)</span>
+                <span class="cta-sub" id="primaryDownloadSub">Sunfire_Launcher_Paylas.zip • Otomatik kurulum ve güncelleme</span>
+              </span>
+            </a>
+
+            <!-- Dual CTA Grid (Shown on Mobile / Other OS) -->
+            <div id="dualDownloadGrid" class="cta-grid-dual hidden">
+              <a id="dualWinBtn" class="btn-download-hero" href="https://github.com/berkdoluorman/Sunfire-Updates/releases/latest/download/Sunfire_Launcher_Paylas.zip">
+                <span class="cta-icon" id="dualWinIcon" aria-hidden="true"></span>
+                <span class="cta-text">
+                  <span class="cta-title" data-i18n="dualWinTitle">Windows İçin İndir</span>
+                  <span class="cta-sub" id="dualWinSub">Sunfire Launcher (.zip)</span>
+                </span>
+              </a>
+              <a id="dualMacBtn" class="btn-download-alt" href="https://github.com/berkdoluorman/Sunfire-Updates/releases/latest/download/Sunfire_Launcher_Mac_Paylas.zip">
+                <span class="cta-icon" id="dualMacIcon" aria-hidden="true"></span>
+                <span class="cta-text">
+                  <span class="cta-title" data-i18n="dualMacTitle">macOS (MacBook) İçin İndir</span>
+                  <span class="cta-sub" id="dualMacSub">Sunfire Launcher (.zip)</span>
+                </span>
+              </a>
+            </div>
+
+            <!-- Secondary Platform Link & Utilities -->
+            <div class="alt-links-row" id="altLinksRow">
+              <a id="secondaryPlatformBtn" class="alt-platform-link" href="https://github.com/berkdoluorman/Sunfire-Updates/releases/latest/download/Sunfire_Launcher_Mac_Paylas.zip">
+                <span id="secondaryPlatformIcon" aria-hidden="true"></span>
+                <span id="secondaryPlatformText">macOS (MacBook) İçin İndir</span>
+              </a>
+              <button type="button" id="copyPageLinkBtn" class="copy-link-btn hidden">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                <span id="copyPageLinkLabel" data-i18n="copyLinkBtn">Bu Sayfa Linkini Kopyala</span>
+              </button>
+              <a class="alt-quiet-link" id="allReleasesLink" href="https://github.com/berkdoluorman/Sunfire-Updates/releases/latest" target="_blank" rel="noopener noreferrer" data-i18n="allReleasesLink">Tüm Dosyalar (GitHub)</a>
+            </div>
+          </div>
+
+          <!-- Mobile Desktop Notice -->
+          <div id="mobileHintBox" class="alert alert-info hidden" style="margin-bottom: 18px;" data-i18n="mobileNotice">
+            Sunfire ARPG, Windows bilgisayarlar ve macOS (MacBook) içindir. Bu linki bilgisayarına gönderip tek tıkla indirebilirsin.
+          </div>
+
+          <!-- MACBOOK FIRST-LAUNCH GUIDE (Visible directly on macOS) -->
+          <div id="macGuidePrimary" class="guide-box guide-mac-highlight hidden">
+            <div class="guide-header">
+              <span class="guide-title">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.79-.96 2.84 1.04.08 2.08-.52 2.72-1.3z"/>
+                </svg>
+                <span data-i18n="macGuideTitle">MacBook İlk Açılış Rehberi</span>
+              </span>
+              <span class="guide-tag" data-i18n="macGuideTag">Sadece 1 Kez</span>
+            </div>
+            <ol class="step-list">
+              <li class="step-item">
+                <span class="step-num">1</span>
+                <span id="macStep1"></span>
+              </li>
+              <li class="step-item">
+                <span class="step-num">2</span>
+                <span id="macStep2"></span>
+              </li>
+              <li class="step-item">
+                <span class="step-num">3</span>
+                <span id="macStep3"></span>
+              </li>
+            </ol>
+            <div class="guide-note" id="macGuideNote"></div>
+          </div>
+
+          <!-- WINDOWS QUICK GUIDE (Visible directly on Windows) -->
+          <div id="winGuidePrimary" class="guide-box hidden">
+            <div class="guide-header">
+              <span class="guide-title">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M2 3.5l8.8-1.2v8.5H2V3.5zm9.9-1.4L22 .6v10.2h-10.1V2.1zM2 12.1h8.8v8.5L2 19.4v-7.3zm9.9 0H22v10.2l-10.1-1.5v-8.7z"/>
+                </svg>
+                <span data-i18n="winGuideTitle">Windows Hızlı Kurulum</span>
+              </span>
+              <span class="guide-tag" data-i18n="winGuideTag">30 Saniye</span>
+            </div>
+            <ol class="step-list">
+              <li class="step-item">
+                <span class="step-num">1</span>
+                <span id="winStep1"></span>
+              </li>
+              <li class="step-item">
+                <span class="step-num">2</span>
+                <span id="winStep2"></span>
+              </li>
+              <li class="step-item">
+                <span class="step-num">3</span>
+                <span id="winStep3"></span>
+              </li>
+            </ol>
+          </div>
+
+          <!-- COLLAPSIBLE OTHER-PLATFORM GUIDE -->
+          <details id="otherGuideDetails" class="guide-details hidden">
+            <summary>
+              <span id="otherGuideSummary">MacBook (macOS) Kurulum Rehberini Göster</span>
+              <span class="chev" aria-hidden="true">▼</span>
+            </summary>
+            <div class="guide-details-body">
+              <ol class="step-list" id="otherGuideList"></ol>
+              <div class="guide-note hidden" id="otherGuideNote"></div>
+            </div>
+          </details>
+
+          <!-- 3 Compact Features -->
+          <div class="features-grid">
+            <div class="feature-card">
+              <div class="feature-head">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="23 4 23 10 17 10"></polyline>
+                  <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+                </svg>
+                <span data-i18n="featAutoTitle">Otomatik Güncelleme</span>
+              </div>
+              <p class="feature-desc" data-i18n="featAutoDesc">Yeni yamalar çıktığında Launcher tek tıkla indirip kurar, kayıtların korunur.</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-head">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="9" cy="7" r="4"></circle>
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                </svg>
+                <span data-i18n="featCoopTitle">Co-Op &amp; Bulut Kayıt</span>
+              </div>
+              <p class="feature-desc" data-i18n="featCoopDesc">8 oyuncuya kadar ortak dünya desteği ve hesap bazlı güvenli bulut kayıt.</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-head">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                  <polyline points="9 12 11 14 15 10"></polyline>
+                </svg>
+                <span data-i18n="featSafeTitle">SHA-256 Doğrulama</span>
+              </div>
+              <p class="feature-desc" data-i18n="featSafeDesc">İndirilen oyun paketleri kurulmadan önce otomatik bütünlük kontrolünden geçer.</p>
+            </div>
+          </div>
+
+          <!-- Live Patch Notes Box -->
+          <div class="notes-box">
+            <div class="notes-header">
+              <div class="notes-header-left">
+                <span class="notes-heading" data-i18n="patchNotesTitle">Son Yama Notları</span>
+                <span class="notes-version-tag" id="notesVersionTag">v0.4.0</span>
+              </div>
+              <a class="notes-gh-link" id="notesReleaseUrl" href="https://github.com/berkdoluorman/Sunfire-Updates/releases/latest" target="_blank" rel="noopener noreferrer" data-i18n="viewOnGithub">GitHub'da Gör ↗</a>
+            </div>
+            <div class="notes-body" id="patchNotesBody">
+              <div class="notes-loading">
+                <span class="notes-spinner" aria-hidden="true"></span>
+                <span data-i18n="patchNotesLoading">Canlı sürüm bilgileri ve yama notları yükleniyor...</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =======================================================
+             VIEW 1: EMAIL CONFIRMED (SUPABASE AUTH - PRESERVED)
+             ======================================================= -->
         <section id="viewConfirmed" class="view">
           <div class="center-header">
             <div class="badge-wrap badge-confirmed" aria-hidden="true">
@@ -795,7 +1635,9 @@
           <p class="close-hint" id="closeHintConfirmed" aria-live="polite"></p>
         </section>
 
-        <!-- VIEW 2: PASSWORD RECOVERY -->
+        <!-- =======================================================
+             VIEW 2: PASSWORD RECOVERY (SUPABASE AUTH - PRESERVED)
+             ======================================================= -->
         <section id="viewRecovery" class="view">
           <div class="center-header">
             <div class="badge-wrap badge-recovery" aria-hidden="true">
@@ -851,7 +1693,9 @@
           </form>
         </section>
 
-        <!-- VIEW 3: PASSWORD UPDATED SUCCESS -->
+        <!-- =======================================================
+             VIEW 3: PASSWORD UPDATED SUCCESS (SUPABASE AUTH - PRESERVED)
+             ======================================================= -->
         <section id="viewPasswordDone" class="view">
           <div class="center-header">
             <div class="badge-wrap badge-confirmed" aria-hidden="true">
@@ -878,7 +1722,9 @@
           <p class="close-hint" id="closeHintPwDone" aria-live="polite"></p>
         </section>
 
-        <!-- VIEW 4: ERROR / EXPIRED LINK -->
+        <!-- =======================================================
+             VIEW 4: ERROR / EXPIRED LINK (SUPABASE AUTH - PRESERVED)
+             ======================================================= -->
         <section id="viewError" class="view">
           <div class="center-header">
             <div class="badge-wrap badge-error" aria-hidden="true">
@@ -923,6 +1769,8 @@
       <span>SUNFIRE ARPG</span>
       <span aria-hidden="true">•</span>
       <a href="https://github.com/berkdoluorman/Sunfire-Updates/releases/latest" target="_blank" rel="noopener noreferrer" data-i18n="footerReleases">Güncellemeler ve Sürümler</a>
+      <span aria-hidden="true" id="footerSepDl" class="hidden">•</span>
+      <a href="./index.html?view=download" id="footerDownloadLink" class="hidden" data-i18n="footerDownload">Oyunu İndir</a>
     </footer>
   </div>
 
@@ -930,14 +1778,24 @@
     (function () {
       "use strict";
 
-      // Public client configuration (matches Assets/Resources/SunfireCloudConfig.json)
+      // ============================================================
+      // CONFIGURATION (Public client endpoints)
+      // ============================================================
       var SUPABASE_URL = "https://bixlocxntytknmtffmqq.supabase.co";
       var SUPABASE_PUBLISHABLE_KEY = "sb_publishable_uEZr5ebMmfgL6k8pC8wExg_GW2TBPEL";
 
+      var GITHUB_REPO = "berkdoluorman/Sunfire-Updates";
+      var GITHUB_API_LATEST = "https://api.github.com/repos/" + GITHUB_REPO + "/releases/latest";
+      var GITHUB_RELEASES_LATEST = "https://github.com/" + GITHUB_REPO + "/releases/latest";
+      var WIN_LAUNCHER_FALLBACK_URL = "https://github.com/" + GITHUB_REPO + "/releases/latest/download/Sunfire_Launcher_Paylas.zip";
+      var MAC_LAUNCHER_FALLBACK_URL = "https://github.com/" + GITHUB_REPO + "/releases/latest/download/Sunfire_Launcher_Mac_Paylas.zip";
+      var SHARE_PORTAL_URL = "https://berkdoluorman.github.io/Sunfire-Updates/";
+
       var I18N = {
         tr: {
-          docTitle: "Sunfire — Hesap Doğrulama",
-          brandSub: "Hesap Portalı",
+          // Auth Mode
+          docTitleAuth: "Sunfire — Hesap Doğrulama",
+          brandSubAuth: "Hesap Portalı",
           confirmedPill: "Doğrulama Tamamlandı",
           confirmedTitle: "E-posta Adresin Onaylandı!",
           confirmedLeadBefore: "Şimdi Sunfire oyununa dönüp ",
@@ -968,16 +1826,72 @@
           closeTabBtn: "Sekmeyi Kapat",
           closeFallback: "Tarayıcı otomatik kapatmayı engelledi — bu sekmeyi üstten güvenle kapatabilirsin.",
           footerReleases: "Güncellemeler ve Sürümler",
+          footerDownload: "Oyunu İndir",
           errShortPw: "Yeni şifre en az 6 karakter olmalıdır.",
           errMismatch: "Girdiğin şifreler birbiriyle eşleşmiyor.",
           errSamePw: "Yeni şifre mevcut şifrenle aynı olamaz. Farklı bir şifre seç.",
           errExpiredToken: "Şifre sıfırlama bağlantısının süresi dolmuş. Oyundan yeni bir şifre sıfırlama maili iste.",
           errNetwork: "Sunucuya bağlanılamadı. İnternet bağlantını kontrol edip tekrar dene.",
-          errGeneric: "Şifre güncellenirken bir hata oluştu. Lütfen tekrar dene."
+          errGeneric: "Şifre güncellenirken bir hata oluştu. Lütfen tekrar dene.",
+
+          // Download Mode
+          docTitleDownload: "Sunfire ARPG — İndir (Windows & macOS)",
+          brandSubDownload: "İndirme Portalı",
+          dlHeroTitle: "Sunfire ARPG'yi İndir",
+          dlHeroLead: "Sunfire Launcher'ı tek sefer indir: oyunu otomatik kurar, SHA-256 ile doğrular ve gelecekteki tüm yamaları tek tıkla indirir.",
+          osWindowsDetected: "Windows algılandı • Otomatik Güncelleyici",
+          osMacDetected: "macOS (MacBook) algılandı • Intel & Apple Silicon",
+          osMobileDetected: "Windows & macOS Destekli",
+          osOtherDetected: "Windows & macOS Sürümleri",
+          winPrimaryBtn: "Windows İçin İndir (Sunfire Launcher)",
+          macPrimaryBtn: "macOS (MacBook) İçin İndir (Sunfire Launcher)",
+          winSecondaryBtn: "Windows İçin İndir",
+          macSecondaryBtn: "macOS (MacBook) İçin İndir",
+          dualWinTitle: "Windows İçin İndir",
+          dualMacTitle: "macOS (MacBook) İçin İndir",
+          winBtnSubDefault: "Sunfire_Launcher_Paylas.zip • Otomatik kurulum ve güncelleme",
+          macBtnSubDefault: "Sunfire_Launcher_Mac_Paylas.zip • Intel & Apple Silicon (M1–M4)",
+          winDualSubDefault: "Sunfire Launcher • Windows 10/11",
+          macDualSubDefault: "Sunfire Launcher • Intel & M1–M4",
+          allReleasesLink: "Tüm Dosyalar (GitHub)",
+          copyLinkBtn: "Bu Sayfa Linkini Kopyala",
+          copyLinkDone: "Link Kopyalandı!",
+          mobileNotice: "Sunfire ARPG, Windows bilgisayarlar ve macOS (MacBook) içindir. Bu linki bilgisayarına gönderip tek tıkla indirebilirsin.",
+
+          macGuideTitle: "MacBook İlk Açılış Rehberi",
+          macGuideTag: "Sadece 1 Kez",
+          macStep1Parts: ["İndirilen ", "Sunfire_Launcher_Mac_Paylas.zip", " dosyasına çift tıklayıp açın ve ", "SunfireLauncher.app", " uygulamasını çalıştırın."],
+          macStep2Parts: ["İlk açılışta güvenlik uyarısı çıkarsa ", "Sistem Ayarları → Gizlilik ve Güvenlik → Yine de Aç", " onayını verin."],
+          macStep3Parts: ["Launcher açıldığında ", "Oyunu Kur", " butonuna tıklayın — sonraki tüm güncellemeler otomatik ve uyarısız iner!"],
+          macGuideNotePrefix: "Alternatif Terminal komutu: ",
+          macGuideNoteCode: "xattr -cr SunfireLauncher.app",
+
+          winGuideTitle: "Windows Hızlı Kurulum",
+          winGuideTag: "30 Saniye",
+          winStep1Parts: ["İndirilen ", "Sunfire_Launcher_Paylas.zip", " dosyasını bir klasöre çıkarın."],
+          winStep2Parts: ["", "SunfireLauncher.exe", " dosyasına çift tıklayın (Windows SmartScreen çıkarsa: ", "Ek bilgi → Yine de çalıştır", ")."],
+          winStep3Parts: ["", "Oyunu İndir", " butonuna basın — oyun otomatik kurulur ve sonraki tüm yamalar tek tıkla güncellenir!"],
+
+          otherGuideShowMac: "MacBook (macOS) İlk Açılış Rehberini Göster",
+          otherGuideShowWin: "Windows Kurulum Rehberini Göster",
+
+          featAutoTitle: "Otomatik Güncelleme",
+          featAutoDesc: "Yeni yamalar çıktığında Launcher tek tıkla indirip kurar, kayıtların korunur.",
+          featCoopTitle: "Co-Op & Bulut Kayıt",
+          featCoopDesc: "8 oyuncuya kadar ortak dünya desteği ve hesap bazlı güvenli bulut kayıt.",
+          featSafeTitle: "SHA-256 Doğrulama",
+          featSafeDesc: "İndirilen oyun paketleri kurulmadan önce otomatik bütünlük kontrolünden geçer.",
+
+          patchNotesTitle: "Son Yama Notları",
+          viewOnGithub: "GitHub'da Gör ↗",
+          patchNotesLoading: "Canlı sürüm bilgileri ve yama notları yükleniyor...",
+          patchNotesFallback: "Canlı yama notları şu an yüklenemedi, ancak yukarıdaki indirme butonları doğrudan en güncel sürümü indirir. Detaylı yama notları için GitHub sürüm sayfasını açabilirsin.",
+          latestTagFallback: "En Güncel Sürüm"
         },
         en: {
-          docTitle: "Sunfire — Account Verification",
-          brandSub: "Account Portal",
+          // Auth Mode
+          docTitleAuth: "Sunfire — Account Verification",
+          brandSubAuth: "Account Portal",
           confirmedPill: "Verification Complete",
           confirmedTitle: "Email Confirmed!",
           confirmedLeadBefore: "Now return to Sunfire and click the ",
@@ -1008,15 +1922,73 @@
           closeTabBtn: "Close Tab",
           closeFallback: "Your browser blocked auto-close — you can safely close this tab manually.",
           footerReleases: "Updates & Releases",
+          footerDownload: "Download Game",
           errShortPw: "New password must be at least 6 characters long.",
           errMismatch: "Passwords do not match.",
           errSamePw: "Your new password must be different from your previous password.",
           errExpiredToken: "This password reset link has expired. Please request a new reset email from the game.",
           errNetwork: "Could not reach the server. Please check your connection and try again.",
-          errGeneric: "An error occurred while updating your password. Please try again."
+          errGeneric: "An error occurred while updating your password. Please try again.",
+
+          // Download Mode
+          docTitleDownload: "Sunfire ARPG — Download (Windows & macOS)",
+          brandSubDownload: "Download Portal",
+          dlHeroTitle: "Download Sunfire ARPG",
+          dlHeroLead: "Download the Sunfire Launcher once: it installs the game automatically, verifies integrity with SHA-256, and delivers every future patch in one click.",
+          osWindowsDetected: "Windows detected • Auto-Updater Included",
+          osMacDetected: "macOS (MacBook) detected • Intel & Apple Silicon",
+          osMobileDetected: "Available for Windows & macOS",
+          osOtherDetected: "Windows & macOS Builds",
+          winPrimaryBtn: "Download for Windows (Sunfire Launcher)",
+          macPrimaryBtn: "Download for macOS / MacBook (Sunfire Launcher)",
+          winSecondaryBtn: "Download for Windows",
+          macSecondaryBtn: "Download for macOS (MacBook)",
+          dualWinTitle: "Download for Windows",
+          dualMacTitle: "Download for macOS (MacBook)",
+          winBtnSubDefault: "Sunfire_Launcher_Paylas.zip • Auto-install & updates",
+          macBtnSubDefault: "Sunfire_Launcher_Mac_Paylas.zip • Intel & Apple Silicon (M1–M4)",
+          winDualSubDefault: "Sunfire Launcher • Windows 10/11",
+          macDualSubDefault: "Sunfire Launcher • Intel & M1–M4",
+          allReleasesLink: "All Files (GitHub)",
+          copyLinkBtn: "Copy Page Link",
+          copyLinkDone: "Link Copied!",
+          mobileNotice: "Sunfire ARPG runs on Windows PCs and macOS (MacBook). Copy this link to open it on your computer and download in one click.",
+
+          macGuideTitle: "MacBook First-Launch Guide",
+          macGuideTag: "One-Time Setup",
+          macStep1Parts: ["Double-click ", "Sunfire_Launcher_Mac_Paylas.zip", " to extract, then launch ", "SunfireLauncher.app", "."],
+          macStep2Parts: ["If macOS shows a security notice on first launch, open ", "System Settings → Privacy & Security → Open Anyway", "."],
+          macStep3Parts: ["Click ", "Install Game", " inside the launcher — all future updates download automatically with no extra prompts!"],
+          macGuideNotePrefix: "Alternative Terminal command: ",
+          macGuideNoteCode: "xattr -cr SunfireLauncher.app",
+
+          winGuideTitle: "Windows Quick Setup",
+          winGuideTag: "30 Seconds",
+          winStep1Parts: ["Extract ", "Sunfire_Launcher_Paylas.zip", " into a folder."],
+          winStep2Parts: ["Run ", "SunfireLauncher.exe", " (if Windows SmartScreen appears: ", "More info → Run anyway", ")."],
+          winStep3Parts: ["Click ", "Download Game", " — Sunfire installs automatically and updates in one click!"],
+
+          otherGuideShowMac: "Show MacBook (macOS) First-Launch Guide",
+          otherGuideShowWin: "Show Windows Quick Setup Guide",
+
+          featAutoTitle: "Auto-Updater",
+          featAutoDesc: "When new patches drop, the launcher updates in one click while keeping your saves safe.",
+          featCoopTitle: "Co-Op & Cloud Save",
+          featCoopDesc: "Up to 8-player shared world co-op and secure account-based cloud save sync.",
+          featSafeTitle: "SHA-256 Verified",
+          featSafeDesc: "Every game package is automatically checksum-verified before installation.",
+
+          patchNotesTitle: "Latest Patch Notes",
+          viewOnGithub: "View on GitHub ↗",
+          patchNotesLoading: "Loading live release info and patch notes...",
+          patchNotesFallback: "Live patch notes could not be loaded right now, but the download buttons above always point directly to the latest release. Open GitHub Releases to view full patch notes.",
+          latestTagFallback: "Latest Release"
         }
       };
 
+      // ============================================================
+      // STATE
+      // ============================================================
       var currentLang = "tr";
       try {
         var saved = localStorage.getItem("sunfire_portal_lang");
@@ -1025,10 +1997,42 @@
         }
       } catch (e) {}
 
+      var activeMode = "download"; // "auth" | "download"
+      var detectedPlatform = "windows"; // "windows" | "macos" | "mobile" | "other"
       var recoveryAccessToken = "";
       var activeErrorMessageKey = "";
       var activeErrorCustomText = "";
 
+      var releaseState = {
+        loaded: false,
+        failed: false,
+        tagName: "v0.4.0",
+        releaseName: "",
+        publishedAt: "",
+        htmlUrl: GITHUB_RELEASES_LATEST,
+        body: "",
+        winUrl: WIN_LAUNCHER_FALLBACK_URL,
+        winSize: 0,
+        macUrl: MAC_LAUNCHER_FALLBACK_URL,
+        macSize: 0
+      };
+
+      // ============================================================
+      // SVG ICONS
+      // ============================================================
+      function svgWindows(size) {
+        var s = size || 20;
+        return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="currentColor"><path d="M2 3.5l8.8-1.2v8.5H2V3.5zm9.9-1.4L22 .6v10.2h-10.1V2.1zM2 12.1h8.8v8.5L2 19.4v-7.3zm9.9 0H22v10.2l-10.1-1.5v-8.7z"/></svg>';
+      }
+
+      function svgApple(size) {
+        var s = size || 20;
+        return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.79-.96 2.84 1.04.08 2.08-.52 2.72-1.3z"/></svg>';
+      }
+
+      // ============================================================
+      // URL & PLATFORM DETECTION
+      // ============================================================
       function parseAuthParams() {
         var hashRaw = (window.location.hash || "").replace(/^#/, "");
         var searchRaw = (window.location.search || "").replace(/^\?/, "");
@@ -1048,10 +2052,73 @@
           errorDescription: pick("error_description"),
           type: pick("type").toLowerCase(),
           accessToken: pick("access_token"),
-          refreshToken: pick("refresh_token")
+          refreshToken: pick("refresh_token"),
+          tokenHash: pick("token_hash"),
+          code: pick("code"),
+          view: sp.get("view") ? sp.get("view").toLowerCase() : "",
+          osOverride: sp.get("os") ? sp.get("os").toLowerCase() : ""
         };
       }
 
+      function hasSupabaseAuthFlow(params) {
+        if (params.error || params.errorCode || params.errorDescription) return true;
+        if (params.accessToken || params.refreshToken || params.tokenHash || params.code) return true;
+        var authTypes = ["signup", "recovery", "email", "magiclink", "invite", "email_change", "reauthentication"];
+        if (params.type && authTypes.indexOf(params.type) !== -1) return true;
+        return false;
+      }
+
+      function detectPlatform(osOverride) {
+        if (osOverride === "win" || osOverride === "windows") return "windows";
+        if (osOverride === "mac" || osOverride === "macos") return "macos";
+        if (osOverride === "mobile") return "mobile";
+        if (osOverride === "other") return "other";
+
+        var uadPlatform = (navigator.userAgentData && navigator.userAgentData.platform)
+          ? String(navigator.userAgentData.platform).toLowerCase()
+          : "";
+        var navPlatform = (navigator.platform || "").toLowerCase();
+        var ua = (navigator.userAgent || "").toLowerCase();
+
+        var isIPadOS = (navPlatform === "macintel" && navigator.maxTouchPoints && navigator.maxTouchPoints > 1);
+        if (isIPadOS || /iphone|ipad|ipod|android|mobile|windows phone/i.test(ua)) {
+          return "mobile";
+        }
+        if (uadPlatform.indexOf("mac") !== -1 || navPlatform.indexOf("mac") !== -1 || ua.indexOf("mac os") !== -1 || ua.indexOf("macintosh") !== -1) {
+          return "macos";
+        }
+        if (uadPlatform.indexOf("win") !== -1 || navPlatform.indexOf("win") !== -1 || ua.indexOf("windows") !== -1) {
+          return "windows";
+        }
+        return "other";
+      }
+
+      function formatBytes(bytes) {
+        if (!bytes || bytes <= 0) return "";
+        if (bytes < 1024 * 1024) {
+          return (bytes / 1024).toFixed(0) + " KB";
+        }
+        return (bytes / (1024 * 1024)).toFixed(2) + " MB";
+      }
+
+      function formatDate(isoStr, lang) {
+        if (!isoStr) return "";
+        try {
+          var d = new Date(isoStr);
+          if (isNaN(d.getTime())) return "";
+          return d.toLocaleDateString(lang === "en" ? "en-US" : "tr-TR", {
+            year: "numeric",
+            month: "short",
+            day: "numeric"
+          });
+        } catch (e) {
+          return "";
+        }
+      }
+
+      // ============================================================
+      // SAFE DOM HELPERS
+      // ============================================================
       function showView(id) {
         var views = document.querySelectorAll(".view");
         for (var i = 0; i < views.length; i++) {
@@ -1060,6 +2127,7 @@
       }
 
       function buildRichLead(el, before, tagText, after) {
+        if (!el) return;
         el.textContent = "";
         el.appendChild(document.createTextNode(before));
         var span = document.createElement("span");
@@ -1069,6 +2137,381 @@
         el.appendChild(document.createTextNode(after));
       }
 
+      function buildStepParts(el, parts, isCodeIndices, isStrongIndices) {
+        if (!el) return;
+        el.textContent = "";
+        for (var i = 0; i < parts.length; i++) {
+          var text = parts[i];
+          if (!text) continue;
+          if (isCodeIndices.indexOf(i) !== -1) {
+            var code = document.createElement("span");
+            code.className = "inline-code";
+            code.textContent = text;
+            el.appendChild(code);
+          } else if (isStrongIndices.indexOf(i) !== -1) {
+            var strong = document.createElement("strong");
+            strong.style.color = "#ffd97d";
+            strong.textContent = text;
+            el.appendChild(strong);
+          } else {
+            el.appendChild(document.createTextNode(text));
+          }
+        }
+      }
+
+      function appendInlineMarkdown(container, text) {
+        // Safely renders `code`, **bold**, and *italic* without innerHTML
+        var tokenRegex = /(`[^`]+`|\*\*[^*]+\*\*|\*[^*]+\*)/g;
+        var lastIdx = 0;
+        var match;
+        while ((match = tokenRegex.exec(text)) !== null) {
+          if (match.index > lastIdx) {
+            container.appendChild(document.createTextNode(text.slice(lastIdx, match.index)));
+          }
+          var tok = match[0];
+          if (tok.charAt(0) === "`") {
+            var code = document.createElement("span");
+            code.className = "inline-code";
+            code.textContent = tok.slice(1, -1);
+            container.appendChild(code);
+          } else if (tok.indexOf("**") === 0) {
+            var strong = document.createElement("strong");
+            strong.textContent = tok.slice(2, -2);
+            container.appendChild(strong);
+          } else {
+            var em = document.createElement("em");
+            em.textContent = tok.slice(1, -1);
+            container.appendChild(em);
+          }
+          lastIdx = match.index + tok.length;
+        }
+        if (lastIdx < text.length) {
+          container.appendChild(document.createTextNode(text.slice(lastIdx)));
+        }
+      }
+
+      function renderPatchNotes() {
+        var container = document.getElementById("patchNotesBody");
+        var versionTag = document.getElementById("notesVersionTag");
+        var releaseUrlEl = document.getElementById("notesReleaseUrl");
+        var dict = I18N[currentLang];
+
+        if (versionTag) {
+          versionTag.textContent = releaseState.tagName || dict.latestTagFallback;
+        }
+        if (releaseUrlEl) {
+          releaseUrlEl.href = releaseState.htmlUrl || GITHUB_RELEASES_LATEST;
+        }
+        if (!container) return;
+
+        if (!releaseState.loaded && !releaseState.failed) {
+          return; // Keep loading spinner
+        }
+
+        container.textContent = "";
+
+        if (releaseState.failed || !releaseState.body) {
+          var fb = document.createElement("p");
+          fb.className = "notes-p";
+          fb.textContent = dict.patchNotesFallback;
+          container.appendChild(fb);
+          return;
+        }
+
+        if (releaseState.releaseName) {
+          var titleDiv = document.createElement("div");
+          titleDiv.className = "notes-release-name";
+          titleDiv.textContent = releaseState.releaseName;
+          container.appendChild(titleDiv);
+        }
+
+        var lines = releaseState.body.replace(/\r\n/g, "\n").split("\n");
+        var currentUl = null;
+
+        for (var i = 0; i < lines.length; i++) {
+          var trimmed = lines[i].trim();
+          if (!trimmed) {
+            currentUl = null;
+            continue;
+          }
+          if (trimmed.indexOf("## ") === 0) {
+            currentUl = null;
+            // Skip redundant top title if releaseName is already shown and similar
+            if (i === 0 && releaseState.releaseName) continue;
+            var h2 = document.createElement("div");
+            h2.className = "notes-h2";
+            h2.textContent = trimmed.replace(/^##+\s*/, "");
+            container.appendChild(h2);
+          } else if (trimmed.indexOf("### ") === 0) {
+            currentUl = null;
+            var h3 = document.createElement("div");
+            h3.className = "notes-h3";
+            h3.textContent = trimmed.replace(/^###+\s*/, "");
+            container.appendChild(h3);
+          } else if (trimmed.indexOf("- ") === 0 || trimmed.indexOf("* ") === 0) {
+            if (!currentUl) {
+              currentUl = document.createElement("ul");
+              currentUl.className = "notes-ul";
+              container.appendChild(currentUl);
+            }
+            var li = document.createElement("li");
+            appendInlineMarkdown(li, trimmed.slice(2).trim());
+            currentUl.appendChild(li);
+          } else {
+            currentUl = null;
+            var p = document.createElement("p");
+            p.className = "notes-p";
+            appendInlineMarkdown(p, trimmed);
+            container.appendChild(p);
+          }
+        }
+      }
+
+      function renderDownloadPortal() {
+        var dict = I18N[currentLang];
+        var winSizeTxt = formatBytes(releaseState.winSize);
+        var macSizeTxt = formatBytes(releaseState.macSize);
+
+        // Live version & date pills
+        var verPill = document.getElementById("liveVersionPill");
+        var datePill = document.getElementById("liveDatePill");
+        if (verPill) {
+          verPill.textContent = releaseState.tagName || dict.latestTagFallback;
+        }
+        var formattedDate = formatDate(releaseState.publishedAt, currentLang);
+        if (datePill) {
+          if (formattedDate) {
+            datePill.textContent = formattedDate;
+            datePill.classList.remove("hidden");
+          } else {
+            datePill.classList.add("hidden");
+          }
+        }
+
+        // OS badge text
+        var osTextEl = document.getElementById("osDetectedText");
+        if (osTextEl) {
+          if (detectedPlatform === "windows") osTextEl.textContent = dict.osWindowsDetected;
+          else if (detectedPlatform === "macos") osTextEl.textContent = dict.osMacDetected;
+          else if (detectedPlatform === "mobile") osTextEl.textContent = dict.osMobileDetected;
+          else osTextEl.textContent = dict.osOtherDetected;
+        }
+
+        // CTA elements
+        var primaryBtn = document.getElementById("primaryDownloadBtn");
+        var primaryIcon = document.getElementById("primaryDownloadIcon");
+        var primaryTitle = document.getElementById("primaryDownloadTitle");
+        var primarySub = document.getElementById("primaryDownloadSub");
+        var dualGrid = document.getElementById("dualDownloadGrid");
+        var dualWinBtn = document.getElementById("dualWinBtn");
+        var dualMacBtn = document.getElementById("dualMacBtn");
+        var dualWinIcon = document.getElementById("dualWinIcon");
+        var dualMacIcon = document.getElementById("dualMacIcon");
+        var dualWinSub = document.getElementById("dualWinSub");
+        var dualMacSub = document.getElementById("dualMacSub");
+        var secondaryBtn = document.getElementById("secondaryPlatformBtn");
+        var secondaryIcon = document.getElementById("secondaryPlatformIcon");
+        var secondaryText = document.getElementById("secondaryPlatformText");
+        var copyBtn = document.getElementById("copyPageLinkBtn");
+        var mobileHint = document.getElementById("mobileHintBox");
+
+        var macGuidePrimary = document.getElementById("macGuidePrimary");
+        var winGuidePrimary = document.getElementById("winGuidePrimary");
+        var otherGuideDetails = document.getElementById("otherGuideDetails");
+        var otherGuideSummary = document.getElementById("otherGuideSummary");
+        var otherGuideList = document.getElementById("otherGuideList");
+        var otherGuideNote = document.getElementById("otherGuideNote");
+
+        var winSubFull = winSizeTxt
+          ? ("Sunfire_Launcher_Paylas.zip • " + winSizeTxt + " • " + (currentLang === "en" ? "Auto-install & updates" : "Otomatik kurulum ve güncelleme"))
+          : dict.winBtnSubDefault;
+        var macSubFull = macSizeTxt
+          ? ("Sunfire_Launcher_Mac_Paylas.zip • " + macSizeTxt + " • Intel & Apple Silicon (M1–M4)")
+          : dict.macBtnSubDefault;
+
+        // Populate Mac & Win primary step contents
+        buildStepParts(document.getElementById("macStep1"), dict.macStep1Parts, [1, 3], []);
+        buildStepParts(document.getElementById("macStep2"), dict.macStep2Parts, [], [1]);
+        buildStepParts(document.getElementById("macStep3"), dict.macStep3Parts, [], [1]);
+        var macNoteEl = document.getElementById("macGuideNote");
+        if (macNoteEl) {
+          macNoteEl.textContent = "";
+          macNoteEl.appendChild(document.createTextNode(dict.macGuideNotePrefix));
+          var c = document.createElement("span");
+          c.className = "inline-code";
+          c.textContent = dict.macGuideNoteCode;
+          macNoteEl.appendChild(c);
+        }
+
+        buildStepParts(document.getElementById("winStep1"), dict.winStep1Parts, [1], []);
+        buildStepParts(document.getElementById("winStep2"), dict.winStep2Parts, [1], [3]);
+        buildStepParts(document.getElementById("winStep3"), dict.winStep3Parts, [], [1]);
+
+        // Switch layout by detected OS
+        if (detectedPlatform === "macos") {
+          primaryBtn.classList.remove("hidden");
+          dualGrid.classList.add("hidden");
+          secondaryBtn.classList.remove("hidden");
+          copyBtn.classList.add("hidden");
+          mobileHint.classList.add("hidden");
+
+          primaryBtn.href = releaseState.macUrl;
+          primaryIcon.innerHTML = svgApple(20);
+          primaryTitle.textContent = dict.macPrimaryBtn;
+          primarySub.textContent = macSubFull;
+
+          secondaryBtn.href = releaseState.winUrl;
+          secondaryIcon.innerHTML = svgWindows(14);
+          secondaryText.textContent = dict.winSecondaryBtn + (winSizeTxt ? " (" + winSizeTxt + ")" : "");
+
+          macGuidePrimary.classList.remove("hidden");
+          winGuidePrimary.classList.add("hidden");
+
+          // Collapsible Windows guide
+          otherGuideDetails.classList.remove("hidden");
+          otherGuideSummary.textContent = dict.otherGuideShowWin;
+          populateOtherGuide(otherGuideList, [
+            { parts: dict.winStep1Parts, code: [1], strong: [] },
+            { parts: dict.winStep2Parts, code: [1], strong: [3] },
+            { parts: dict.winStep3Parts, code: [], strong: [1] }
+          ]);
+          otherGuideNote.classList.add("hidden");
+        } else if (detectedPlatform === "windows") {
+          primaryBtn.classList.remove("hidden");
+          dualGrid.classList.add("hidden");
+          secondaryBtn.classList.remove("hidden");
+          copyBtn.classList.add("hidden");
+          mobileHint.classList.add("hidden");
+
+          primaryBtn.href = releaseState.winUrl;
+          primaryIcon.innerHTML = svgWindows(20);
+          primaryTitle.textContent = dict.winPrimaryBtn;
+          primarySub.textContent = winSubFull;
+
+          secondaryBtn.href = releaseState.macUrl;
+          secondaryIcon.innerHTML = svgApple(15);
+          secondaryText.textContent = dict.macSecondaryBtn + (macSizeTxt ? " (" + macSizeTxt + ")" : "");
+
+          winGuidePrimary.classList.remove("hidden");
+          macGuidePrimary.classList.add("hidden");
+
+          // Collapsible MacBook guide
+          otherGuideDetails.classList.remove("hidden");
+          otherGuideSummary.textContent = dict.otherGuideShowMac;
+          populateOtherGuide(otherGuideList, [
+            { parts: dict.macStep1Parts, code: [1, 3], strong: [] },
+            { parts: dict.macStep2Parts, code: [], strong: [1] },
+            { parts: dict.macStep3Parts, code: [], strong: [1] }
+          ]);
+          otherGuideNote.textContent = "";
+          otherGuideNote.appendChild(document.createTextNode(dict.macGuideNotePrefix));
+          var c2 = document.createElement("span");
+          c2.className = "inline-code";
+          c2.textContent = dict.macGuideNoteCode;
+          otherGuideNote.appendChild(c2);
+          otherGuideNote.classList.remove("hidden");
+        } else {
+          // Mobile or Linux/Other: show BOTH prominent platform buttons!
+          primaryBtn.classList.add("hidden");
+          dualGrid.classList.remove("hidden");
+          secondaryBtn.classList.add("hidden");
+          copyBtn.classList.remove("hidden");
+
+          dualWinBtn.href = releaseState.winUrl;
+          dualMacBtn.href = releaseState.macUrl;
+          dualWinIcon.innerHTML = svgWindows(19);
+          dualMacIcon.innerHTML = svgApple(19);
+          dualWinSub.textContent = winSizeTxt ? ("Sunfire Launcher • " + winSizeTxt) : dict.winDualSubDefault;
+          dualMacSub.textContent = macSizeTxt ? ("Sunfire Launcher • " + macSizeTxt) : dict.macDualSubDefault;
+
+          if (detectedPlatform === "mobile") {
+            mobileHint.classList.remove("hidden");
+          } else {
+            mobileHint.classList.add("hidden");
+          }
+
+          winGuidePrimary.classList.add("hidden");
+          macGuidePrimary.classList.add("hidden");
+
+          otherGuideDetails.classList.remove("hidden");
+          otherGuideSummary.textContent = dict.otherGuideShowMac;
+          populateOtherGuide(otherGuideList, [
+            { parts: dict.macStep1Parts, code: [1, 3], strong: [] },
+            { parts: dict.macStep2Parts, code: [], strong: [1] },
+            { parts: dict.macStep3Parts, code: [], strong: [1] }
+          ]);
+          otherGuideNote.textContent = "";
+          otherGuideNote.appendChild(document.createTextNode(dict.macGuideNotePrefix));
+          var c3 = document.createElement("span");
+          c3.className = "inline-code";
+          c3.textContent = dict.macGuideNoteCode;
+          otherGuideNote.appendChild(c3);
+          otherGuideNote.classList.remove("hidden");
+        }
+
+        renderPatchNotes();
+      }
+
+      function populateOtherGuide(ol, items) {
+        if (!ol) return;
+        ol.textContent = "";
+        for (var i = 0; i < items.length; i++) {
+          var li = document.createElement("li");
+          li.className = "step-item";
+          var num = document.createElement("span");
+          num.className = "step-num";
+          num.textContent = String(i + 1);
+          var span = document.createElement("span");
+          buildStepParts(span, items[i].parts, items[i].code, items[i].strong);
+          li.appendChild(num);
+          li.appendChild(span);
+          ol.appendChild(li);
+        }
+      }
+
+      function fetchLatestRelease() {
+        fetch(GITHUB_API_LATEST, {
+          headers: { "Accept": "application/vnd.github+json" }
+        })
+          .then(function (res) {
+            if (!res.ok) throw new Error("HTTP " + res.status);
+            return res.json();
+          })
+          .then(function (data) {
+            releaseState.loaded = true;
+            releaseState.failed = false;
+            if (data.tag_name) releaseState.tagName = data.tag_name;
+            if (data.name) releaseState.releaseName = data.name;
+            if (data.published_at) releaseState.publishedAt = data.published_at;
+            if (data.html_url) releaseState.htmlUrl = data.html_url;
+            if (typeof data.body === "string") releaseState.body = data.body;
+
+            if (Array.isArray(data.assets)) {
+              for (var i = 0; i < data.assets.length; i++) {
+                var a = data.assets[i];
+                if (!a || !a.name) continue;
+                if (a.name === "Sunfire_Launcher_Paylas.zip") {
+                  releaseState.winSize = a.size || 0;
+                  if (a.browser_download_url) releaseState.winUrl = a.browser_download_url;
+                } else if (a.name === "Sunfire_Launcher_Mac_Paylas.zip") {
+                  releaseState.macSize = a.size || 0;
+                  if (a.browser_download_url) releaseState.macUrl = a.browser_download_url;
+                }
+              }
+            }
+            renderDownloadPortal();
+          })
+          .catch(function () {
+            releaseState.loaded = false;
+            releaseState.failed = true;
+            // Permanent /releases/latest/download/... fallback URLs remain active!
+            renderDownloadPortal();
+          });
+      }
+
+      // ============================================================
+      // LANGUAGE APPLICATION (BOTH AUTH & DOWNLOAD MODES)
+      // ============================================================
       function applyLanguage(lang) {
         currentLang = lang === "en" ? "en" : "tr";
         document.documentElement.lang = currentLang;
@@ -1077,7 +2520,12 @@
         } catch (e) {}
 
         var dict = I18N[currentLang];
-        document.title = dict.docTitle;
+        document.title = activeMode === "auth" ? dict.docTitleAuth : dict.docTitleDownload;
+
+        var brandSubEl = document.getElementById("brandSubText");
+        if (brandSubEl) {
+          brandSubEl.textContent = activeMode === "auth" ? dict.brandSubAuth : dict.brandSubDownload;
+        }
 
         document.getElementById("langTr").classList.toggle("active", currentLang === "tr");
         document.getElementById("langEn").classList.toggle("active", currentLang === "en");
@@ -1116,8 +2564,15 @@
             alertEl.textContent = activeErrorCustomText;
           }
         }
+
+        if (activeMode === "download") {
+          renderDownloadPortal();
+        }
       }
 
+      // ============================================================
+      // SUPABASE AUTH HELPERS (100% PRESERVED)
+      // ============================================================
       function setRecoveryAlert(i18nKey, customFallback) {
         var alertEl = document.getElementById("recoveryAlert");
         activeErrorMessageKey = i18nKey || "";
@@ -1158,6 +2613,35 @@
       document.getElementById("langTr").addEventListener("click", function () { applyLanguage("tr"); });
       document.getElementById("langEn").addEventListener("click", function () { applyLanguage("en"); });
 
+      // Bind copy link button (mobile/other helper)
+      var copyLinkBtn = document.getElementById("copyPageLinkBtn");
+      if (copyLinkBtn) {
+        copyLinkBtn.addEventListener("click", function () {
+          var labelEl = document.getElementById("copyPageLinkLabel");
+          var done = function () {
+            if (labelEl) labelEl.textContent = I18N[currentLang].copyLinkDone;
+            setTimeout(function () {
+              if (labelEl) labelEl.textContent = I18N[currentLang].copyLinkBtn;
+            }, 2200);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(SHARE_PORTAL_URL).then(done).catch(done);
+          } else {
+            try {
+              var ta = document.createElement("textarea");
+              ta.value = SHARE_PORTAL_URL;
+              ta.style.position = "fixed";
+              ta.style.opacity = "0";
+              document.body.appendChild(ta);
+              ta.select();
+              document.execCommand("copy");
+              document.body.removeChild(ta);
+            } catch (e) {}
+            done();
+          }
+        });
+      }
+
       // Bind password visibility toggles
       var toggleBtns = document.querySelectorAll(".toggle-pw");
       for (var t = 0; t < toggleBtns.length; t++) {
@@ -1173,43 +2657,63 @@
       bindCloseButton("btnClosePwDone", "closeHintPwDone");
       bindCloseButton("btnCloseError", "closeHintError");
 
-      // Route based on Supabase redirect params
+      // ============================================================
+      // ROUTE: SUPABASE AUTH FLOW vs SMART DOWNLOAD PORTAL
+      // ============================================================
       var params = parseAuthParams();
-      applyLanguage(currentLang);
+      var isAuthFlow = hasSupabaseAuthFlow(params);
+      var pageShell = document.getElementById("pageShell");
 
-      var hasError = Boolean(params.error || params.errorCode || params.errorDescription);
+      if (isAuthFlow) {
+        activeMode = "auth";
+        pageShell.classList.remove("mode-download");
+        document.getElementById("footerSepDl").classList.remove("hidden");
+        document.getElementById("footerDownloadLink").classList.remove("hidden");
+        applyLanguage(currentLang);
 
-      if (hasError) {
-        var detailParts = [];
-        if (params.errorCode) detailParts.push("code: " + params.errorCode);
-        else if (params.error) detailParts.push("error: " + params.error);
-        if (params.errorDescription) detailParts.push(params.errorDescription.replace(/\+/g, " "));
+        var hasError = Boolean(params.error || params.errorCode || params.errorDescription);
 
-        var detailBox = document.getElementById("errorDetailBox");
-        if (detailParts.length > 0) {
-          detailBox.textContent = detailParts.join(" — ");
-          detailBox.classList.add("visible");
-        }
-        showView("viewError");
-      } else if (params.type === "recovery") {
-        if (params.accessToken) {
-          recoveryAccessToken = params.accessToken;
-          showView("viewRecovery");
-        } else {
-          var detailBoxRec = document.getElementById("errorDetailBox");
-          detailBoxRec.textContent = "code: missing_recovery_token";
-          detailBoxRec.classList.add("visible");
+        if (hasError) {
+          var detailParts = [];
+          if (params.errorCode) detailParts.push("code: " + params.errorCode);
+          else if (params.error) detailParts.push("error: " + params.error);
+          if (params.errorDescription) detailParts.push(params.errorDescription.replace(/\+/g, " "));
+
+          var detailBox = document.getElementById("errorDetailBox");
+          if (detailParts.length > 0) {
+            detailBox.textContent = detailParts.join(" — ");
+            detailBox.classList.add("visible");
+          }
           showView("viewError");
+        } else if (params.type === "recovery") {
+          if (params.accessToken) {
+            recoveryAccessToken = params.accessToken;
+            showView("viewRecovery");
+          } else {
+            var detailBoxRec = document.getElementById("errorDetailBox");
+            detailBoxRec.textContent = "code: missing_recovery_token";
+            detailBoxRec.classList.add("visible");
+            showView("viewError");
+          }
+        } else {
+          // #type=signup / #type=email / #type=magiclink / ?code=... / #access_token=...
+          showView("viewConfirmed");
+          if (window.location.hash || window.location.search) {
+            cleanUrlFragment();
+          }
         }
       } else {
-        // Default or #type=signup / #access_token=... (non-recovery)
-        showView("viewConfirmed");
-        if (window.location.hash || window.location.search) {
-          cleanUrlFragment();
-        }
+        activeMode = "download";
+        pageShell.classList.add("mode-download");
+        detectedPlatform = detectPlatform(params.osOverride);
+        showView("viewDownload");
+        applyLanguage(currentLang);
+        fetchLatestRelease();
       }
 
-      // Handle password recovery submission
+      // ============================================================
+      // HANDLE PASSWORD RECOVERY SUBMISSION (100% PRESERVED)
+      // ============================================================
       var recoveryForm = document.getElementById("recoveryForm");
       recoveryForm.addEventListener("submit", function (ev) {
         ev.preventDefault();
