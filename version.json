@@ -1,6 +1,6 @@
 {
-  "latest": "0.7.0",
-  "minRequired": "0.7.0",
+  "latest": "0.8.0",
+  "minRequired": "0.8.0",
   "maintenance": false,
   "countdownSeconds": 45,
   "message": ""
